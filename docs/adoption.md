@@ -778,7 +778,7 @@ consumers for as long as each product needs.
   `6d804088` and Thread `d4be2ad`; Home and Relay are unchanged since
   2026-10-12. Each consumer's package/lockfile owns its current revision
   and its own gates own upgrade evidence.
-- **Kinra Observatory** pins **0.9.0** through the public codeload archive of
+- **Kinra Lab** pins **0.9.0** through the public codeload archive of
   `f1f434b8650b88b2eee41c1198a21f6aaeb99917`, with package-lock integrity,
   since its `2c4a5a9` (2026-11-20); it pinned 0.7.0 before. Its `00cddf1`
   moves it to the terms in the expressive register, reads them through

@@ -109,7 +109,7 @@
       "kind": "pattern",
       "status": "candidate",
       "description": "Entries that play once, from their start, when an expressive instrument is first seen, and frame loops that run only on screen.",
-      "evidence": ["kinra-observatory"],
+      "evidence": ["kinra-lab"],
       "requires": ["@kinra/web/styles/tokens.css"],
       "files": [
         "registry/patterns/entries/entries.html",

@@ -260,7 +260,7 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
   local checkouts at Space `db1eeae3`, Home `8cfd070`, Relay `6d804088` and
   Thread `d4be2ad`; Space, Home and Relay are unchanged since 2026-10-12.
   Their own package/lockfile and verification gates remain authoritative.
-- **kinra-observatory** pins Design 0.9.0 through the public codeload archive
+- **kinra-lab** pins Design 0.9.0 through the public codeload archive
   of `f1f434b8650b88b2eee41c1198a21f6aaeb99917`, with lockfile integrity,
   since its `2c4a5a9` (2026-11-20), after 0.7.0. It moves in the expressive
   register through `@kinra/web/motion`, carries the entries pattern
