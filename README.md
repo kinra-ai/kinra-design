@@ -45,12 +45,12 @@ adoption map.
 
 ## Install
 
-The latest immutable release is `v0.9.1`:
+The latest immutable release is `v0.9.2`:
 
 ```json
 {
   "dependencies": {
-    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.9.1"
+    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.9.2"
   }
 }
 ```

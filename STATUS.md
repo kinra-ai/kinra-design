@@ -7,12 +7,15 @@ adoption map; this file only tracks current state, not process.
 
 ## Release
 
-- Latest immutable tag: `v0.9.1` (2026-11-20, authorized by Blake). It keeps
-  a page or section head's description on its own line beneath the title,
-  which Kinra Space's adoption of 0.9.0 found beside short section titles on
-  a wide page. Consumer upgrades from 0.8 follow the
+- Latest immutable tag: `v0.9.2` (2026-12-03, authorized by Blake). It ships
+  `skills/kinra-motion`, Kin's motion skill for products, which a product
+  links into its `.kin-go/skills/`
+  ([adoption](docs/adoption.md#give-kin-the-motion-skill)), and admits
+  Observatory's eleven-row K in `docs/brand.md`. Consumer upgrades from 0.8
+  follow the
   [adoption guide](docs/adoption.md#moving-to-09-motion-by-what-moves).
-- Prior releases: `v0.9.0` (2026-11-20, motion named by what moves, with
+- Prior releases: `v0.9.1` (2026-11-20, a page or section head's description
+  on its own line beneath the title; authorized by Blake), `v0.9.0` (2026-11-20, motion named by what moves, with
   registers, checks, a script reader and the `/motion/` lab, and graphite's
   tones a full step apart; authorized by Blake), `v0.8.0` (2026-11-20, shared page and list structure,
   spacing roles and check, and the optional Svelte 5 layer; authorized by
@@ -32,31 +35,32 @@ adoption map; this file only tracks current state, not process.
   registry publication sits behind it, so this repository owns no deploy
   command. Each consumer deploys its own site from the version it pins.
 
-## Verification of 0.9.1
+## Verification of 0.9.2
 
 - `npm ci`, `npm run verify`, `npm audit` and `npm pack --dry-run` pass on
-  Node 26.7.0 and npm 11.17.0 through `mise.lock`. Verification covers the
-  public contract and token list, the spacing and motion checks, 139 unit
-  tests, Svelte and Astro types, formatting, the production reference build
-  and 389 Chromium and WebKit cases, one more skipped where WebKit cannot run
-  it. The audit reports zero vulnerabilities. The manifest includes 124
-  public files. Kinra Space's layout audit, run in Chromium and WebKit with
-  this release's `page.css`, shows every section description beneath its
-  title with no new findings.
+  Linux in Docker (`node:26-bookworm`, Node 26.14.0, npm 11.17.0), with the
+  checkout copied from a read-only mount. Verification covers the public
+  contract and token list, the spacing and motion checks, 146 unit tests,
+  Svelte and Astro types, formatting, the production reference build and 389
+  Chromium and WebKit cases, one more skipped where WebKit cannot run it. The
+  audit reports zero vulnerabilities. The manifest includes 125 public files,
+  `skills/kinra-motion/SKILL.md` among them.
+- On the Mac (macOS 27.2, Playwright 1.63.0), 13 WebKit cases and one
+  Chromium case fail alike at `v0.9.1` and at this release, so they are this
+  machine's, not the change's.
 - The vendored Kinra Type `v0.2.1` fonts are unchanged since 0.8.0; see
   [`assets/fonts/VENDORED.md`](assets/fonts/VENDORED.md) for their hashes.
 
 ## Development
 
-- **Kin's motion skill for products (unreleased, 2026-12-03):** Blake
+- **Kin's motion skill for products (0.9.2, 2026-12-03):** Blake
   approved a product version of Design's `kinra-motion` skill. It ships as
   `skills/kinra-motion`, and a product on this release or later links it into
   its `.kin-go/skills/` ([adoption](docs/adoption.md#give-kin-the-motion-skill)).
   A trial project with the packed tarball installed and the link in place
   passed `kin-go skills check`; before the install the same check reports
-  the link as leading nowhere. No product links it yet: that waits for a
-  release and each product's own change, Lab and Space first, since both are
-  on 0.9.
+  the link as leading nowhere. Lab and Space, both on 0.9, link it first,
+  each in its own change.
 
 - **Graphite tones (0.9.0, 2026-11-20):** Blake felt graphite's
   panels and header bands needed a line to hold their edge. Its tones stood
@@ -236,7 +240,7 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
   cell rendering of the shared K, with live product text. Kinra
   Observatory's desk display has the second (2026-11-26, Blake): the K at
   eleven pixel rows, the one height where its bands land on whole pixels,
-  not yet in a release. Kinra Space has
+  released in 0.9.2. Kinra Space has
   the one appointed product wordmark (2026-09-13, Blake, PP-0029):
   `assets/wordmark-space.svg`, the wordmark continued by `.␣` on its grid.
 
