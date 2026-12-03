@@ -769,9 +769,10 @@ consumers for as long as each product needs.
 - **Kinra Site** and **Gateway** pin the exact expanded-system test commit
   `21327ae489243316988019e6b6ca9a7737982699` through public GitHub codeload
   URLs and package-lock integrity.
-- **Kinra Space** pins **0.9.1** at exact commit
-  `02aa3f4f26cf5c6fda428f7afe4c80ec5f103b49`, with package-lock integrity,
-  since its `86b59f96` (2026-11-20); it pinned 0.7.0 from its `a518d7ed`, the
+- **Kinra Space** pins **0.9.3** at exact commit
+  `9e7309a553e18ae9990d89649f4fb53829a5af55`, with package-lock integrity,
+  since its `3e357ca4` (2026-12-03), and links Kin's motion skill. It pinned
+  0.9.1 from its `86b59f96` (2026-11-20) and 0.7.0 from its `a518d7ed`, the
   commit that moved it onto the shared shell. Its `49df6460` writes the shared
   page and section heads through its own `PageHead` and `SectionHead` rather
   than the Svelte layer, its `18bca1ec` runs `kinra-check-spacing` strictly,
@@ -802,9 +803,11 @@ consumers for as long as each product needs.
   `6d804088` and Thread `d4be2ad`; Home and Relay are unchanged since
   2026-10-12. Each consumer's package/lockfile owns its current revision
   and its own gates own upgrade evidence.
-- **Kinra Lab** pins **0.9.0** through the public codeload archive of
-  `f1f434b8650b88b2eee41c1198a21f6aaeb99917`, with package-lock integrity,
-  since its `2c4a5a9` (2026-11-20); it pinned 0.7.0 before. Its `00cddf1`
+- **Kinra Lab** pins **0.9.3** through the public codeload archive of
+  `9e7309a553e18ae9990d89649f4fb53829a5af55`, with package-lock integrity,
+  since its `3a3d94b` (2026-12-03), and links Kin's motion skill from
+  `frontend/`. It took 0.9.0 in its `2c4a5a9` (2026-11-20) and pinned 0.7.0
+  before. Its `00cddf1`
   moves it to the terms in the expressive register, reads them through
   `@kinra/web/motion`, copies the entries pattern unchanged and declares its
   signatures, and its `40d898d` adds `kinra-check-motion --strict` and the

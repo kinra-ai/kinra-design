@@ -252,8 +252,9 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
 - **kinra-site** and **kinra-gateway** consume the public GitHub codeload
   archive at `21327ae489243316988019e6b6ca9a7737982699`, with lockfile
   integrity.
-- **kinra-space** pins Design 0.7.0 at `3708fc229556d57e80720b5f497d581581b80e2a`,
-  with lockfile integrity, and uses the shared shell, since its `a518d7ed`
+- **kinra-space** pins Design 0.9.3 at `9e7309a553e18ae9990d89649f4fb53829a5af55`,
+  with lockfile integrity, since its `3e357ca4` (2026-12-03), and links Kin's
+  motion skill. It has used the shared shell since its `a518d7ed`
   (2026-10-12). Its adoption found the page cramped below the breakpoint
   before `data-drawer` arrives (`cb97b472`), and its `4c8934c7` moves that
   guard's sidebar past the shell's start rather than hiding it. Space 0.20.0
@@ -277,9 +278,10 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
   local checkouts at Space `db1eeae3`, Home `8cfd070`, Relay `6d804088` and
   Thread `d4be2ad`; Space, Home and Relay are unchanged since 2026-10-12.
   Their own package/lockfile and verification gates remain authoritative.
-- **kinra-lab** pins Design 0.9.0 through the public codeload archive
-  of `f1f434b8650b88b2eee41c1198a21f6aaeb99917`, with lockfile integrity,
-  since its `2c4a5a9` (2026-11-20), after 0.7.0. It moves in the expressive
+- **kinra-lab** pins Design 0.9.3 through the public codeload archive
+  of `9e7309a553e18ae9990d89649f4fb53829a5af55`, with lockfile integrity,
+  since its `3a3d94b` (2026-12-03), and links Kin's motion skill from
+  `frontend/`. It took 0.9.0 in its `2c4a5a9` (2026-11-20), after 0.7.0. It moves in the expressive
   register through `@kinra/web/motion`, carries the entries pattern
   unchanged, and runs `kinra-check-motion --strict` and the guard (`c5110e2`).
 - **Kin** and **Scope** retain exact brand assets from `21327ae`; these are
