@@ -6,10 +6,13 @@ argument-hint: "<what should move>"
 
 Work on the motion in «$ARGUMENTS», or the motion under discussion. Kinra's
 motion standard ships with Design at the version this product pins:
-`node_modules/@kinra/web/docs/motion.md`. This skill only routes through it:
-take every word, value and rule from that file, never from memory or from
-general motion advice, including kin-go's own `motion` skill where they
-differ. If the file cannot be read, say so and stop.
+`node_modules/@kinra/web/docs/motion.md`, under the folder whose
+`package.json` depends on `@kinra/web`. That is the project's root or a
+folder within it, such as `frontend/`; this skill's link in `.kin-go/skills/`
+leads into the same package. This skill only routes through it: take every
+word, value and rule from that file, never from memory or from general
+motion advice, including kin-go's own `motion` skill where they differ. If no
+installed copy can be read, say so and stop.
 
 1. **Read the standard.** Read "Read this first", "Should it move?", "Rules",
    "Less motion" and "Checking it" in `motion.md`, and "Motion has a cause"

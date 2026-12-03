@@ -7,6 +7,12 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+### Fixed
+
+- Kin's motion skill for products finds the standard in the folder that
+  depends on `@kinra/web`, such as `frontend/`, rather than only at the
+  project's root, where it told Kin to stop. Kinra Lab's adoption found it.
+
 ## [0.9.2] - 2026-12-03
 
 Gives Kin the motion standard in a product: a skill that ships with the

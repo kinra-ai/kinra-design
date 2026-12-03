@@ -123,8 +123,10 @@ ln -s ../../node_modules/@kinra/web/skills/kinra-motion .kin-go/skills/kinra-mot
 
 Kin follows a link that stays inside the project, so the skill updates with
 each upgrade. Before `npm install` the link leads nowhere and Kin lists the
-skill as broken until the package is installed. A product that keeps
-dependencies elsewhere points the link there instead, inside the project.
+skill as broken until the package is installed. A product whose
+`package.json` is in a folder of the project points the link there, as
+`../../frontend/node_modules/...` from a `frontend/` folder; the skill finds
+the standard in that folder too.
 Design's own work uses a separate skill in its `.kin-go/skills/`, which also
 covers changing the standard.
 
