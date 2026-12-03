@@ -106,6 +106,28 @@ the consumer's ownership. Rename `kin-pattern-` classes to the consumer's
 prefix once product-specific decisions enter. See
 [`../registry/README.md`](../registry/README.md).
 
+## Give Kin the motion skill
+
+The package carries `skills/kinra-motion`, a skill that tells Kin to work
+through [`motion.md`](motion.md) at the version the product pins and to check
+the result with `kinra-check-motion` and the product's copy of the guard. It
+holds no value or rule of its own, so it changes only with a release. Kin
+reads skills from a project's `.kin-go/skills/` and not from its
+dependencies, so a product on 0.9 or later links it there once and commits
+the link:
+
+```sh
+mkdir -p .kin-go/skills
+ln -s ../../node_modules/@kinra/web/skills/kinra-motion .kin-go/skills/kinra-motion
+```
+
+Kin follows a link that stays inside the project, so the skill updates with
+each upgrade. Before `npm install` the link leads nowhere and Kin lists the
+skill as broken until the package is installed. A product that keeps
+dependencies elsewhere points the link there instead, inside the project.
+Design's own work uses a separate skill in its `.kin-go/skills/`, which also
+covers changing the standard.
+
 ## Moving from 0.1 to 0.2
 
 The `0.2.0` release consolidated patterns proven independently by Kinra Site

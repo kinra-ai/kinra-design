@@ -7,6 +7,16 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+### Added
+
+- `skills/kinra-motion`, a skill for Kin that routes a product's motion work
+  through `docs/motion.md` at the pinned version and checks it with
+  `kinra-check-motion` and the product's copy of the guard. A product links it
+  into its `.kin-go/skills/`, as the
+  [adoption guide](docs/adoption.md#give-kin-the-motion-skill) describes. A
+  unit test keeps it, and Design's own workspace skill, citing only sections
+  and files that exist.
+
 ### Changed
 
 - `docs/brand.md` admits a second reviewed cell rendering of the K: Kinra

@@ -8,7 +8,8 @@ Work on the motion in «$ARGUMENTS», or the motion under discussion.
 `docs/motion.md` is the standard and this skill only routes through it: read
 it, and take every word, value and rule from it, never from memory or from
 general motion advice, including kin-go's own `motion` skill where they
-differ.
+differ. Products get their own version, `skills/kinra-motion`, which ships
+in the package: a change here that applies to products too belongs in both.
 
 1. **Read the standard.** Read "Read this first", "Should it move?", "Rules"
    and "Less motion" in `docs/motion.md`, and `docs/principles.md`'s "Motion

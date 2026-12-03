@@ -66,6 +66,10 @@ credential may become a consumer installation requirement.
   no dependency, since a consumer installs Design without its development
   tools. `kinra-check-motion` reads `docs/motion.md`'s deprecated table, so its
   markers and columns stay.
+- `skills/` holds Kin's skills for products, which link them from the
+  installed package; `.kin-go/skills/` holds Design's own. Both route through
+  `docs/motion.md` and hold no value of their own: a change to a section they
+  cite updates them in the same change, as `tests/unit/skills.test.js` checks.
 - `src/motion/` is `@kinra/web/motion`, the framework-free reader of the
   motion terms. It reads every duration and curve from the computed tokens of
   the element it moves and holds no number of its own. It does no work on

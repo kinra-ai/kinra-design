@@ -48,6 +48,16 @@ adoption map; this file only tracks current state, not process.
 
 ## Development
 
+- **Kin's motion skill for products (unreleased, 2026-12-03):** Blake
+  approved a product version of Design's `kinra-motion` skill. It ships as
+  `skills/kinra-motion`, and a product on this release or later links it into
+  its `.kin-go/skills/` ([adoption](docs/adoption.md#give-kin-the-motion-skill)).
+  A trial project with the packed tarball installed and the link in place
+  passed `kin-go skills check`; before the install the same check reports
+  the link as leading nowhere. No product links it yet: that waits for a
+  release and each product's own change, Lab and Space first, since both are
+  on 0.9.
+
 - **Graphite tones (0.9.0, 2026-11-20):** Blake felt graphite's
   panels and header bands needed a line to hold their edge. Its tones stood
   about 0.026 apart in OKLCH lightness, half of what dark systems step

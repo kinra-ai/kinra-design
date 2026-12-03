@@ -23,6 +23,8 @@ write themselves, from the application shell to dialogs and toasts
 motion term for script from the element it moves; and two checks,
 `kinra-check-spacing` and `kinra-check-motion`, which hold a product's CSS to
 the spacing scale, radii and motion terms they read from Design's tokens.
+`skills/kinra-motion` gives Kin the same motion standard in a product
+([adoption](docs/adoption.md#give-kin-the-motion-skill)).
 
 Routes, copy, product claims, workflows, analytics, deployment configuration,
 and release artifacts stay with the repository that owns their outcome.
