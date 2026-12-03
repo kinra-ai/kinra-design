@@ -7,6 +7,10 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-03
+
+Fixes where Kin's motion skill for products looks for the standard.
+
 ### Fixed
 
 - Kin's motion skill for products finds the standard in the folder that
@@ -634,7 +638,8 @@ Initial consumer contract release: role-named tokens, base/canvas/prose
 styles, canonical brand assets, and the release and adoption contract
 documented in `docs/adoption.md` and `docs/releasing.md`.
 
-[Unreleased]: https://github.com/kinra-ai/kinra-design/compare/v0.9.2...main
+[Unreleased]: https://github.com/kinra-ai/kinra-design/compare/v0.9.3...main
+[0.9.3]: https://github.com/kinra-ai/kinra-design/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/kinra-ai/kinra-design/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/kinra-ai/kinra-design/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/kinra-ai/kinra-design/compare/v0.8.0...v0.9.0

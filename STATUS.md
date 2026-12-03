@@ -7,14 +7,13 @@ adoption map; this file only tracks current state, not process.
 
 ## Release
 
-- Latest immutable tag: `v0.9.2` (2026-12-03, authorized by Blake). It ships
-  `skills/kinra-motion`, Kin's motion skill for products, which a product
-  links into its `.kin-go/skills/`
-  ([adoption](docs/adoption.md#give-kin-the-motion-skill)), and admits
-  Observatory's eleven-row K in `docs/brand.md`. Consumer upgrades from 0.8
-  follow the
+- Latest immutable tag: `v0.9.3` (2026-12-03, authorized by Blake). Kin's
+  motion skill for products finds the standard in the folder that depends on
+  `@kinra/web`, such as Lab's `frontend/`, not only at the project's root.
+  Consumer upgrades from 0.8 follow the
   [adoption guide](docs/adoption.md#moving-to-09-motion-by-what-moves).
-- Prior releases: `v0.9.1` (2026-11-20, a page or section head's description
+- Prior releases: `v0.9.2` (2026-12-03, `skills/kinra-motion`, Kin's motion
+  skill for products, and Observatory's eleven-row K; authorized by Blake), `v0.9.1` (2026-11-20, a page or section head's description
   on its own line beneath the title; authorized by Blake), `v0.9.0` (2026-11-20, motion named by what moves, with
   registers, checks, a script reader and the `/motion/` lab, and graphite's
   tones a full step apart; authorized by Blake), `v0.8.0` (2026-11-20, shared page and list structure,
@@ -35,7 +34,7 @@ adoption map; this file only tracks current state, not process.
   registry publication sits behind it, so this repository owns no deploy
   command. Each consumer deploys its own site from the version it pins.
 
-## Verification of 0.9.2
+## Verification of 0.9.3
 
 - `npm ci`, `npm run verify`, `npm audit` and `npm pack --dry-run` pass on
   Linux in Docker (`node:26-bookworm`, Node 26.14.0, npm 11.17.0), with the
@@ -45,22 +44,26 @@ adoption map; this file only tracks current state, not process.
   Chromium and WebKit cases, one more skipped where WebKit cannot run it. The
   audit reports zero vulnerabilities. The manifest includes 125 public files,
   `skills/kinra-motion/SKILL.md` among them.
+- A first run beside another project's browser suite lost two Chromium
+  cases to load; the rerun alone passed all 389.
 - On the Mac (macOS 27.2, Playwright 1.63.0), 13 WebKit cases and one
-  Chromium case fail alike at `v0.9.1` and at this release, so they are this
-  machine's, not the change's.
+  Chromium case fail alike at `v0.9.1` and at 0.9.2's commit, whose code this
+  release shares, so they are this machine's, not the change's.
 - The vendored Kinra Type `v0.2.1` fonts are unchanged since 0.8.0; see
   [`assets/fonts/VENDORED.md`](assets/fonts/VENDORED.md) for their hashes.
 
 ## Development
 
-- **Kin's motion skill for products (0.9.2, 2026-12-03):** Blake
+- **Kin's motion skill for products (0.9.2 and 0.9.3, 2026-12-03):** Blake
   approved a product version of Design's `kinra-motion` skill. It ships as
   `skills/kinra-motion`, and a product on this release or later links it into
   its `.kin-go/skills/` ([adoption](docs/adoption.md#give-kin-the-motion-skill)).
   A trial project with the packed tarball installed and the link in place
   passed `kin-go skills check`; before the install the same check reports
-  the link as leading nowhere. Lab and Space, both on 0.9, link it first,
-  each in its own change.
+  the link as leading nowhere. Linking it into Lab, whose packages are in
+  `frontend/`, showed 0.9.2's skill looking only at the project's root;
+  0.9.3 fixes it. Lab and Space, both on 0.9, link it first, each in its own
+  change.
 
 - **Graphite tones (0.9.0, 2026-11-20):** Blake felt graphite's
   panels and header bands needed a line to hold their edge. Its tones stood
