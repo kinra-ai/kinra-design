@@ -48,6 +48,8 @@ installed copy can be read, say so and stop.
    - Less motion comes from the register and Design's base styles. Do not add
      a reduced-motion block that only repeats them; give a loop its still
      form.
+   - When adapting a pattern, check "Signatures" before carrying over a
+     gesture from an older copy.
    - A signature of the product's own is defined once, with a comment that
      begins `signature:` and states the six things "Signatures" lists, and is
      added to the product's interface guide.

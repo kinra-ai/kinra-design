@@ -36,7 +36,7 @@ function keyMarkup(face: Face) {
 			`data-face="${face}"${trace}${face === "queue" ? " data-lit" : ""}`,
 		)
 		.replace('aria-label="Send message"', `aria-label="${faceNames[face]}"`)
-		.replace(" disabled", pressable.has(face) ? "" : " disabled");
+		.replace(/\s+disabled(?=\s*>)/, pressable.has(face) ? "" : " disabled");
 }
 ---
 
@@ -50,8 +50,8 @@ function keyMarkup(face: Face) {
 			<h1 class="kin-title">Space refresh</h1>
 			<p class="catalog-header__summary">
 				The shared styles now carry Space's soft layers and quieter controls.
-				Corner actions and working lights remain candidate source to copy and
-				adapt.
+				The corner key and labelled actions are candidates to copy and own. The
+				live edge is stable.
 			</p>
 		</div>
 	</header>
@@ -184,7 +184,7 @@ function keyMarkup(face: Face) {
 		<Specimen
 			title="Corner key"
 			contract="Candidate · corner-key.html · corner-key.css · optional corner-key.js"
-			description="Type a draft to bloom the send key, then press it to lift the fill and show Stop. Choose a face to inspect the other states; the work light follows the turn independently."
+			description="Type a draft. The fill grows from the corner without moving the arrow. Send it to see Stop, then try a square surface: the light still bends around the upper inside corner."
 		>
 			<div class="kin-stack" id="key-demo">
 				<div class="kin-cluster" data-space="compact">
@@ -200,6 +200,12 @@ function keyMarkup(face: Face) {
 					<label class="kin-check"
 						><input type="checkbox" id="key-turn" />Work in flight</label
 					>
+					<label class="kin-check">
+						<input type="checkbox" id="key-square" />Square surface
+					</label>
+					<label class="kin-check">
+						<input type="checkbox" id="key-rtl" />Right to left
+					</label>
 				</div>
 				<div class="refresh-composer">
 					<label class="kin-sr-only" for="key-draft">Example message</label>
@@ -242,7 +248,7 @@ function keyMarkup(face: Face) {
 		<Specimen
 			title="Labelled corner action"
 			contract="Candidate · corner-action.html · corner-action.css"
-			description="A footer's two ends are its corners: the confirmation, or a quiet close, in the end corner, and the way back, quiet, in the start corner. What stands between them stays an ordinary button. Focus draws inside each key; a modal keeps its own fill."
+			description="A footer's two ends are its corners: the confirmation, or a quiet close, in the end corner, and the way back, quiet, in the start corner. Each key rounds the opposite upper corner too. Focus draws inside each key; a modal keeps its own fill."
 		>
 			<div class="refresh-actions kin-stack">
 				<div set:html={actionSource} />
@@ -370,6 +376,11 @@ function keyMarkup(face: Face) {
 		const picker = demo.querySelector<HTMLSelectElement>("#key-face")!;
 		const turn = demo.querySelector<HTMLInputElement>("#key-turn")!;
 		const state = demo.querySelector<HTMLElement>("#key-state")!;
+		const composer = demo.querySelector<HTMLElement>(".refresh-composer")!;
+		const rtl = demo.querySelector<HTMLInputElement>("#key-rtl")!;
+		rtl.addEventListener("change", () => {
+			composer.dir = rtl.checked ? "rtl" : "ltr";
+		});
 		const engine = new KeyEngine(key, "rest");
 		const descriptions: Partial<Record<Face, string>> = {
 			rest: "Nothing to send",

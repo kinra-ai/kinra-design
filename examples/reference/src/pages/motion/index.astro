@@ -25,8 +25,7 @@ function meaning(term: string) {
 function key(id: string, label = "Send message") {
 	return keySource
 		.replace("<button", `<button id="${id}"`)
-		.replace('aria-label="Send message"', `aria-label="${label}"`)
-		.replace(" disabled", "");
+		.replace('aria-label="Send message"', `aria-label="${label}"`);
 }
 
 const registers = [
@@ -311,7 +310,7 @@ const band =
 						</div>
 						<p class="lab-meaning">{meaning("bloom")}</p>
 						<p class="lab-note">
-							The corner key's engine. Its fill grows from the pinned corner;
+							Only the fill grows from the pinned corner. The arrow stays put;
 							when the draft empties it goes back into the corner, an exit at
 							the key's own 200ms.
 						</p>

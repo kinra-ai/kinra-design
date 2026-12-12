@@ -4,10 +4,10 @@
 // network use, or application state. CSS renders every face without script.
 const LOOKS = {
 	rest: { glyph: "arrow" },
-	send: { glyph: "arrow", fill: true, lean: true },
+	send: { glyph: "arrow", fill: true },
 	sending: { glyph: "stop", ink: "text", trace: "muted" },
 	working: { glyph: "stop", ink: "text", trace: "live" },
-	queue: { glyph: "queue", fill: true, lean: true, trace: "live" },
+	queue: { glyph: "queue", fill: true, trace: "live" },
 	shell: { glyph: "shell", fill: true },
 	command: { glyph: "slash", fill: true },
 	uploading: { glyph: "arrow", trace: "live" },
@@ -22,12 +22,8 @@ const LOOKS = {
  * folds on, are read from the tokens each time the key measures itself.
  */
 const SIGNATURE = Object.freeze({
-	// signature: the icon's own gesture. It kicks up and back over 340ms as a
-	// message leaves, and rises into a blooming fill 20ms behind it.
-	glyph: { duration: 340, kick: "cubic-bezier(0.3, 0, 0.2, 1)", lag: 20 },
-	// signature: the fill flashes once as it lands, for as long as the
-	// deliberate step of the duration scale.
-	flash: { duration: "--kin-duration-deliberate", easing: "ease-out" },
+	// signature: the icon kicks up and back over 340ms as a message leaves.
+	glyph: { duration: 340, kick: "cubic-bezier(0.3, 0, 0.2, 1)" },
 	// signature: a morph's strokes leave 18ms apart, so the icon turns as one
 	// shape rather than in lockstep.
 	strokes: { step: 18 },
@@ -189,16 +185,16 @@ function turnTo(from, to, period) {
 export class KeyEngine {
 	key;
 	fill;
-	flash;
 	glyphs;
 	traces;
+	staticTrace;
 	slots;
 	reduce;
 	resizeObserver;
 	// The preference changed: measure again and redraw the face in place.
 	onMotion = () => this.resize();
-	// Bloom, morph and close as { duration, easing }, the flash's length and
-	// the spine's first curve, read from the key's tokens by measure().
+	// Bloom, morph and close as { duration, easing } and the spine's first
+	// curve, read from the key's tokens by measure().
 	motion = {};
 	face;
 	glyph;
@@ -216,11 +212,16 @@ export class KeyEngine {
 		const view = key.ownerDocument.defaultView;
 		this.reduce = view.matchMedia("(prefers-reduced-motion: reduce)");
 		this.fill = key.querySelector(".kin-pattern-corner-key__fill");
-		this.flash = key.querySelector(".kin-pattern-corner-key__flash");
 		this.glyphs = [...key.querySelectorAll(".kin-pattern-corner-key__glyph")];
 		this.traces = [
 			...key.querySelectorAll(".kin-pattern-corner-key__trace path"),
 		];
+		// Both paths share one left-to-right drawing before enhancement.
+		const [path] = this.traces;
+		this.staticTrace = {
+			d: path.getAttribute("d"),
+			viewBox: path.ownerSVGElement.getAttribute("viewBox"),
+		};
 		const [under, over] = this.glyphs.map((glyph) => [
 			...glyph.querySelectorAll(".kin-pattern-corner-key__stroke"),
 		]);
@@ -258,7 +259,7 @@ export class KeyEngine {
 		this.timers.forEach(clearTimeout);
 		clearTimeout(this.fading);
 		this.loops.forEach((animation) => animation.cancel());
-		for (const element of [this.fill, this.flash, ...this.glyphs])
+		for (const element of [this.fill, ...this.glyphs])
 			running(element).forEach((animation) => animation.cancel());
 		for (const slot of this.slots)
 			[...slot.nodes, ...slot.bars].forEach((node) => {
@@ -266,15 +267,16 @@ export class KeyEngine {
 				node.removeAttribute("style");
 			});
 		this.fill.style.removeProperty("clip-path");
+		// Static CSS mirrors the paths itself; don't mirror an RTL path twice.
+		this.key.style.removeProperty("--kin-pattern-key-trace-width");
+		this.drawTrace(this.staticTrace);
 	}
 	// The icon is 44% of the key: 21px with a 2px stroke in a 48px key. The
-	// light runs just inside the key's own edge and bends with its one rounded
-	// corner, which is the end corner of the surface it sits in. The terms come
-	// from the tokens on the key itself, so a product's calibration reaches it.
+	// light runs half a stroke inside the edge. Its two bends are independent:
+	// a square surface loses the lower bend, not the upper one.
 	measure() {
 		const style = getComputedStyle(this.key);
 		for (const name of TERMS) this.motion[name] = term(style, name);
-		this.motion.flash = milliseconds(token(style, SIGNATURE.flash.duration));
 		this.motion.standard = token(style, "--kin-ease-standard");
 		const size = this.key.offsetWidth || 48;
 		const icon = size * 0.44;
@@ -282,19 +284,27 @@ export class KeyEngine {
 		this.offset = (size - icon) / 2;
 		const rtl = style.direction === "rtl";
 		this.corner = rtl ? [100, 100, 0, 0] : [100, 0, 0, 100];
-		const width = Math.max(2, Math.round(size / 24));
-		const radius = parseFloat(style.borderEndEndRadius) || 0;
+		const edge = parseFloat(token(style, "--kin-edge-width"));
+		const width = Math.max(edge, Math.round(size / 24));
 		const inner = width / 2;
 		const outer = size - inner;
-		const bend = Math.max(0, radius - inner);
-		const arc = (x, sweep) =>
-			bend ? `A${bend} ${bend} 0 0 ${sweep} ${x} ${outer}` : "";
-		const d = rtl
-			? `M${outer} ${inner}H${inner}V${outer - bend}${arc(inner + bend, 0)}H${outer}Z`
-			: `M${inner} ${inner}H${outer}V${outer - bend}${arc(outer - bend, 1)}H${inner}Z`;
+		const top = Math.max(0, parseFloat(style.borderStartStartRadius) - inner);
+		const bottom = Math.max(0, parseFloat(style.borderEndEndRadius) - inner);
+		const x = (at) => (rtl ? size - at : at);
+		const arc = (radius, end, y) =>
+			radius ? `A${radius} ${radius} 0 0 ${rtl ? 0 : 1} ${x(end)} ${y}` : "";
+		const d =
+			`M${x(inner + top)} ${inner}H${x(outer)}V${outer - bottom}` +
+			arc(bottom, outer - bottom, outer) +
+			`H${x(inner)}V${inner + top}` +
+			arc(top, inner + top, inner) +
+			"Z";
 		this.key.style.setProperty("--kin-pattern-key-trace-width", `${width}px`);
+		this.drawTrace({ d, viewBox: `0 0 ${size} ${size}` });
+	}
+	drawTrace({ d, viewBox }) {
 		this.traces.forEach((path) => {
-			path.ownerSVGElement?.setAttribute("viewBox", `0 0 ${size} ${size}`);
+			path.ownerSVGElement.setAttribute("viewBox", viewBox);
 			path.setAttribute("d", d);
 		});
 	}
@@ -431,7 +441,6 @@ export class KeyEngine {
 		this.glyphs.forEach((glyph) =>
 			running(glyph).forEach((animation) => animation.cancel()),
 		);
-		running(this.flash).forEach((animation) => animation.cancel());
 	}
 	// The fill carries its own copy of the light, which shows only where the fill
 	// does, so it runs only while some of the fill is out of its corner
@@ -455,8 +464,7 @@ export class KeyEngine {
 			() => {},
 		);
 	}
-	// Waking: the fill grows out of the pinned corner and flashes once as it
-	// lands.
+	// Only the fill announces readiness. Retarget from its current clip.
 	bloom() {
 		const now = this.readFill();
 		const { bloom } = this.motion;
@@ -466,29 +474,6 @@ export class KeyEngine {
 		this.fill.animate(
 			[{ clipPath: clip(now) }, { clipPath: clip([0, 0, 0, 0]) }],
 			{ duration: bloom.duration, easing: bloom.easing },
-		);
-		this.flash.animate(
-			[
-				{ opacity: 0.55 },
-				{ opacity: 0.08, offset: 0.2 },
-				{ opacity: 0.38, offset: 0.36 },
-				{ opacity: 0 },
-			],
-			{ duration: this.motion.flash, easing: SIGNATURE.flash.easing },
-		);
-		this.glyphs.forEach((glyph) =>
-			glyph.animate(
-				[
-					{ transform: `translateY(${this.u * 4}px)` },
-					{ transform: "translateY(0px)" },
-				],
-				{
-					duration: SIGNATURE.glyph.duration,
-					delay: SIGNATURE.glyph.lag,
-					easing: bloom.easing,
-					fill: "backwards",
-				},
-			),
 		);
 	}
 	// Going dark: the fill falls back into the corner it came from.
@@ -594,7 +579,6 @@ export class KeyEngine {
 		const { dataset } = this.key;
 		dataset.face = face;
 		dataset.ink = next.ink || "muted";
-		this.key.toggleAttribute("data-lean", !!next.lean);
 		if (next.tone) dataset.tone = next.tone;
 		else delete dataset.tone;
 		this.timers.forEach(clearTimeout);

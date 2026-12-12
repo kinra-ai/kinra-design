@@ -17,10 +17,13 @@
 .refresh-composer {
 	--kin-pattern-key-radius: var(--kin-radius-layer);
 	background: var(--kin-color-surface-raised);
-	border-radius: var(--kin-radius-layer);
+	border-radius: var(--kin-pattern-key-radius);
 	box-shadow: var(--kin-shadow-raised);
 	max-inline-size: 42rem;
 	overflow: hidden;
+}
+#key-demo:has(#key-square:checked) .refresh-composer {
+	--kin-pattern-key-radius: 0px;
 }
 .refresh-composer textarea {
 	background: none;

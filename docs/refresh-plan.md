@@ -54,8 +54,11 @@ how things move, not from repeating the mark.
 
 ## The corner key
 
-The key is the composer's lower-right square: 48px by default, flush with the
-composer's edge and radius, with the tools row exactly as tall as the key.
+The key is the composer's lower end square: 48px by default, flush with the
+edge, with the tools row exactly as tall as the key. Its lower outer corner
+matches the surface, even when square. The opposite upper corner takes
+`--kin-radius-sheet`. The light and inset focus follow both, mirrored in RTL.
+A labelled end key has the same shape; the quiet start key mirrors it.
 
 - **Icon.** 44% of the key, 21px at 48px. Four strokes on a 24-unit grid with a
   2.25-unit stroke (about 2px at 48px) and round caps. A hidden stroke has no
@@ -63,7 +66,9 @@ composer's edge and radius, with the tools row exactly as tall as the key.
 - **Faces.** Send is an arrow; Stop is a solid square 10 units wide with a
   2.5-unit radius; Queue is the arrow under a bar; Run is `>_`; Command is `/`;
   Can't send is `!`; Reconnecting is three dots.
-- **Fill.** A clip, not a transform: it grows from the pinned corner and lifts
+- **Feedback.** The quiet base takes lift. Hover changes tone to lift-hover
+  or primary-strong, never the icon's position. A press dims the glyph.
+- **Fill.** Only the fill blooms. A clip grows from the pinned corner and lifts
   out of the top. The fill carries its own copy of the icon in the inverse
   ink, clipped with it, so the icon is dark wherever it sits on the fill and
   light wherever it does not.
@@ -78,7 +83,7 @@ composer's edge and radius, with the tools row exactly as tall as the key.
 
 | Motion                        | Duration                     | Easing                       |
 | ----------------------------- | ---------------------------- | ---------------------------- |
-| Bloom: fill grows from corner | 260ms fill, 480ms blink      | `cubic-bezier(0.2, 0, 0, 1)` |
+| Bloom: fill grows from corner | 260ms                        | `cubic-bezier(0.2, 0, 0, 1)` |
 | Retract: fill falls back      | 200ms                        | `cubic-bezier(0.4, 0, 1, 1)` |
 | Lift: fill leaves through top | 260ms, icon kicks over 340ms | `cubic-bezier(0.4, 0, 1, 1)` |
 | Morph between icons           | 320ms, 18ms stagger          | `cubic-bezier(0.4, 0, 0, 1)` |
@@ -155,7 +160,8 @@ Changes this brings to Space:
 - The light while files arrive shows that work is happening, not how much
   remains; Space has no upload progress today.
 - The iPhone app draws a native SwiftUI composer, so the key needs its own
-  SwiftUI build there. The Mac uses the page's composer and gets it directly.
+  SwiftUI build there. That port reached the Mac through the page; the
+  native Mac key is now a separate implementation.
 
 ## Adoption path
 
@@ -198,15 +204,21 @@ entry points: compact/touch controls, paragraph rhythm, full rounded signal
 edges, direction-aware disclosures, compact empty states and dialog rhythm,
 scrolling and inset focus. `/refresh/` includes specimens for these roles.
 
-The corner action, corner key and live edge remain candidates: this port is
-more evidence from the same consumer, not a second consumer. Their geometry
-reads the shared edge width; their source-owned lifecycle is unchanged.
+This port added evidence from the same consumer, not a second consumer.
 Space's routes, typography overrides, resizable shell, safe-area handling,
 conversation state, native-host contract, dialog motion and deployment stay
 with Space. Space adopts a separately verified exact Design commit and removes
-only the rules and aliases that comparison proves redundant. The entrance,
-Letters, timeline error ink and corner key's white flash keep their approved
-product contracts. No package release or consumer deployment is implied.
+only the rules and aliases that comparison proves redundant. No package
+release or consumer deployment is implied.
+
+The candidate refresh follows Space's composer and `corner-actions.css`
+at `e5f43233`, checked against `kinra-mac` at `2c7a751`:
+`KinraMac/Conversation/ComposerActionButton.swift` and
+`KinraMac/Design/KinButton.swift`. The Mac's two bends share a radius;
+the web keeps the inner bend independent of the surface. The readiness
+flash and arrow rise are retired, not the kick as a message leaves. These
+are still copy-owned candidates: the native implementation is a visual
+reference, not a second web consumer.
 
 ## Decisions
 

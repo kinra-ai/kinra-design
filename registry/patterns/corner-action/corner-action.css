@@ -7,6 +7,7 @@
 	--kin-pattern-action-radius: var(--kin-radius-layer);
 }
 
+.kin-card.kin-pattern-corner-action[data-variant="raised"],
 .kin-dialog.kin-pattern-corner-action {
 	--kin-pattern-action-radius: var(--kin-radius-panel);
 }
@@ -36,6 +37,7 @@
 	min-block-size: var(--kin-control-height-large);
 	padding-inline: var(--kin-space-6);
 	border-radius: 0;
+	border-start-start-radius: var(--kin-radius-sheet);
 	border-end-end-radius: var(--kin-pattern-action-radius);
 }
 
@@ -43,6 +45,8 @@
 	order: -1;
 	margin-inline-start: 0;
 	margin-inline-end: auto;
+	border-start-start-radius: 0;
+	border-start-end-radius: var(--kin-radius-sheet);
 	border-end-end-radius: 0;
 	border-end-start-radius: var(--kin-pattern-action-radius);
 }
@@ -57,6 +61,16 @@
 .kin-pattern-corner-action__key:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -6px;
+}
+
+/* Only a modal keeps the primary fill. A card keeps its shared tint. */
+@media (hover: hover) {
+	:is(.kin-dialog, .kin-drawer)
+		.kin-pattern-corner-action__key.kin-button--primary:hover:where(
+			:not(:disabled, [aria-disabled="true"])
+		) {
+		background: var(--kin-color-primary-strong);
+	}
 }
 
 .kin-pattern-corner-action__key.kin-button--danger {

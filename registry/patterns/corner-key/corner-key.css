@@ -1,10 +1,6 @@
-/* Candidate source from Kinra Space at 8589b8a. Copy and own; see README.md. */
+/* Candidate source from Kinra Space. Copy and own; see README.md. */
 .kin-pattern-corner-key {
-	--kin-pattern-key-base: color-mix(
-		in srgb,
-		var(--kin-color-text) 5%,
-		var(--kin-color-surface-raised)
-	);
+	--kin-pattern-key-base: var(--kin-surface-lift);
 	--kin-pattern-key-fill: var(--kin-color-primary);
 	--kin-pattern-key-ink: var(--kin-color-text-muted);
 	--kin-pattern-key-ink-on: var(--kin-color-text-inverse);
@@ -20,6 +16,7 @@
 	overflow: hidden;
 	border: 0;
 	border-radius: 0;
+	border-start-start-radius: var(--kin-radius-sheet);
 	border-end-end-radius: var(--kin-pattern-key-radius, var(--kin-radius-layer));
 	background: none;
 	color: inherit;
@@ -35,11 +32,8 @@
 	border-radius: inherit;
 	pointer-events: none;
 }
-/* Focus is a ring just inside the key, clear of the light on its edge, so a
-     surface that clips at the key's corner never cuts it. It bends with the
-     key's corner, in the primary where the
-     fill is not and in the fill's own ink where it is, as the icon does. The
-     key paints its own outline under its layers, so they draw the ring. */
+/* Each ground draws its own inset ring. Both follow the key's corners,
+   clear of the trace, even when the surface clips the key. */
 .kin-pattern-corner-key:focus-visible {
 	outline: none;
 }
@@ -51,21 +45,17 @@
 .kin-pattern-corner-key:focus-visible > .kin-pattern-corner-key__fill {
 	outline-color: var(--kin-pattern-key-ink-on);
 }
-/* What the light's shape depends on besides the key's size, as a size the
-     engine's observer sees: as wide as the rounded corner, and
-     a pixel tall in a right-to-left page. */
+/* Let ResizeObserver see either radius change at constant key size.
+   Add one pixel in RTL so a direction change also registers. */
 .kin-pattern-corner-key > .kin-pattern-corner-key__bend {
 	inset: auto;
 	inline-size: var(--kin-pattern-key-radius, var(--kin-radius-layer));
-	block-size: 0;
+	block-size: calc(var(--kin-radius-sheet) + (1 - var(--kin-flow)) * 0.5px);
 	visibility: hidden;
-}
-.kin-pattern-corner-key > .kin-pattern-corner-key__bend:dir(rtl) {
-	block-size: 1px;
 }
 .kin-pattern-corner-key__base {
 	background: var(--kin-pattern-key-base);
-	transition: background-color var(--kin-motion-surface);
+	transition: background-color var(--kin-motion-control);
 }
 /* Where the key covers its surface's frame, it carries that frame itself:
      the surface says what its `--kin-pattern-key-frame` is. */
@@ -80,12 +70,6 @@
 	clip-path: inset(100% 0% 0% 100%);
 	transition: background-color var(--kin-motion-control);
 }
-.kin-pattern-corner-key__flash {
-	position: absolute;
-	inset: 0;
-	background: #fff;
-	opacity: 0;
-}
 .kin-pattern-corner-key__layer {
 	color: var(--kin-pattern-key-ink);
 	/* signature: the key's ink changes between faces over 160ms, linear, as
@@ -98,9 +82,7 @@
 .kin-pattern-corner-key__glyph {
 	position: absolute;
 	inset: 0;
-	transition:
-		translate var(--kin-motion-control),
-		scale var(--kin-motion-control);
+	transition: opacity var(--kin-motion-control);
 }
 .kin-pattern-corner-key__stroke,
 .kin-pattern-corner-key__stroke b {
@@ -121,6 +103,10 @@
 	overflow: visible;
 	opacity: 0;
 	transition: opacity var(--kin-motion-surface);
+}
+/* The static paths are drawn left to right. The engine mirrors its own. */
+.kin-pattern-corner-key:not([data-enhanced]) .kin-pattern-corner-key__trace {
+	transform: scaleX(var(--kin-flow));
 }
 .kin-pattern-corner-key__trace path {
 	fill: none;
@@ -193,26 +179,12 @@
 /* Hover and press are enhancements; the icon carries the meaning. */
 @media (hover: hover) {
 	.kin-pattern-corner-key:not(:disabled):hover {
-		--kin-pattern-key-fill: color-mix(
-			in srgb,
-			var(--kin-color-primary) 86%,
-			var(--kin-color-text)
-		);
-	}
-	.kin-pattern-corner-key[data-face="working"]:not(:disabled):hover {
-		--kin-pattern-key-base: color-mix(
-			in srgb,
-			var(--kin-color-text) 11%,
-			var(--kin-color-surface-raised)
-		);
-	}
-	.kin-pattern-corner-key[data-lean]:not(:disabled):hover
-		.kin-pattern-corner-key__glyph {
-		translate: 0 -1px;
+		--kin-pattern-key-fill: var(--kin-color-primary-strong);
+		--kin-pattern-key-base: var(--kin-surface-lift-hover);
 	}
 }
 .kin-pattern-corner-key:not(:disabled):active .kin-pattern-corner-key__glyph {
-	scale: 0.92;
+	opacity: 0.7;
 }
 /* Reduced motion changes every face in place, and the light holds still as
      a whole outline: the same meaning, without the movement. The engine reads
@@ -235,6 +207,9 @@
      Work in flight keeps its light; a message on its way
      keeps its muted one. */
 @media (forced-colors: active) {
+	.kin-pattern-corner-key__base {
+		background: Canvas;
+	}
 	.kin-pattern-corner-key__edge {
 		outline: 1px solid ButtonText;
 		outline-offset: -1px;

@@ -754,7 +754,7 @@ function show(page, face, how = {}, before = "") {
 				if ("animationName" in animation || "transitionProperty" in animation)
 					continue;
 				const target = animation.effect.target;
-				const part = ["fill", "flash", "glyph"].find((name) =>
+				const part = ["fill", "glyph"].find((name) =>
 					target.matches(`.kin-pattern-corner-key__${name}`),
 				);
 				const { duration, easing } = animation.effect.getTiming();
@@ -786,8 +786,10 @@ test("the corner key moves by the terms on its tokens", async ({ page }) => {
 		}
 	};
 
-	// A fill blooms on bloom; a change of icon morphs on morph.
+	// Only the fill blooms: no flash and no rise of the unchanged arrow.
 	const woke = await show(page, "send");
+	expect(Object.keys(woke)).toEqual(["fill"]);
+	expect(woke.fill).toHaveLength(1);
 	same(woke, "fill", bloom.duration, bloom.easing);
 	const queued = await show(page, "queue");
 	same(queued, "stroke", morph.duration, morph.easing);

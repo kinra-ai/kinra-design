@@ -529,12 +529,13 @@ containing `signature:` and its reason, and it states:
 
 Design's own signatures are the live edge's band (2.4s), breath (3.2s),
 reconnecting dashes (1.2s), gather (1.1s, as long as the 1100ms closing
-state) and gather-in (420ms), and the corner key's: its glyph's kick (340ms)
-and the 20ms it waits before rising, its ink (160ms), its flash, its strokes'
-18ms stagger, its spine (400ms), its lift (260ms, followed 40ms later) and
-retract (200ms), its reconnecting dots (1050ms on ease-in-out, 175ms apart), the 180ms and 20ms it waits when a turn ends, and the 1.5s in which a
-change counts as a message sent. Each is marked `signature:` where it is
-defined. A product lists its own in its interface guide.
+state) and gather-in (420ms), and the corner key's: its glyph's kick as a
+message leaves (340ms), its ink (160ms), its strokes' 18ms stagger, its spine
+(400ms), its lift (260ms, followed 40ms later) and retract (200ms), its
+reconnecting dots (1050ms on ease-in-out, 175ms apart), the 180ms and 20ms
+it waits when a turn ends, and the 1.5s in which a change counts as a
+message sent. Each is marked `signature:` where it is defined. A product
+lists its own in its interface guide.
 
 ## Less motion
 

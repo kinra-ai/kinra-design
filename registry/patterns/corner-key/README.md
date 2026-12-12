@@ -1,10 +1,11 @@
 # Corner key
 
-Status: **candidate**. Evidence: Kinra Space's composer at `8589b8a`, in
-`src/lib/CornerKey.svelte`, `src/lib/cornerKey.ts`, and
-`src/styles/corner-key.css`. This source brings back the working engine and
-its inset focus ring, logical corner, and forced-colour fixes from Space.
-It requires a second consumer before promotion.
+Status: **candidate**. The original engine came from Kinra Space at
+`8589b8a`. The two corners and quieter feedback follow its composer at
+`e5f43233` (`src/lib/CornerKey.svelte`, `src/lib/cornerKey.ts` and
+`src/styles/corner-key.css`) and the native key in
+`kinra-mac/KinraMac/Conversation/ComposerActionButton.swift`. The Mac is a
+visual reference, not another consumer of this web source.
 
 Import `@kinra/web/styles/tokens.css`. Copy the HTML, CSS, and optional
 `corner-key.js` module; TypeScript consumers can copy `corner-key.d.ts` too.
@@ -14,12 +15,24 @@ or network use. It animates the markup the caller renders.
 The key is the surface's end square, 48px by default. Place it flush in the
 end of the surface's tools row, with the row as tall as the key. Set
 `--kin-pattern-key-size` and `--kin-pattern-key-radius` to the size and outer
-corner of that surface. Its fill clips its own inverse-ink icon, keeping every
-frame legible. The working light closes when the caller's work ends.
+corner of that surface. The lower end defaults to `--kin-radius-layer`;
+set it to `0px` for a square edge. The opposite upper corner always takes
+`--kin-radius-sheet`. The other two corners stay square. The light and inset
+focus ring follow both bends, mirrored in RTL.
+
+At rest the base uses `--kin-surface-lift`. Hover on an enabled key changes
+tone, not position: `--kin-surface-lift-hover` on the base and
+`--kin-color-primary-strong` on the fill. A press dims the glyph. Only the
+fill blooms when the action becomes available. It clips its own inverse-ink
+icon so every frame stays legible. Only sending kicks the glyph.
 
 Every face renders from `data-face` and CSS alone. In static markup, also set
 `data-trace="live|muted"` for work in flight, and `data-lit` on a filled face
-whose light is running. The module updates those visual attributes when used:
+whose light is running. The two static paths match the default 48px key
+(16px inside, 8px outside, 2px stroke). CSS mirrors them for `dir="rtl"`.
+For other proportions without script, fit both paths to the surface: for
+example, with a square outer corner use `M16 1H47V47H1V16A15 15 0 0 1 16 1Z`.
+The engine measures both corners itself and updates the visual attributes:
 
 ```js
 import { KeyEngine } from "./corner-key.js";
@@ -86,9 +99,8 @@ Its other timings are signatures, the key's own gait, defined once in the
 
 | Signature         | Timing                                                             |
 | ----------------- | ------------------------------------------------------------------ |
-| Glyph kick        | 340ms on (0.3, 0, 0.2, 1); a bloom's rise follows its fill by 20ms |
+| Glyph kick        | 340ms on (0.3, 0, 0.2, 1) as a message leaves                      |
 | Ink               | 160ms, linear, for the icon's ink and the light's colour           |
-| Flash             | `--kin-duration-deliberate`, ease-out                              |
 | Stroke step       | 18ms between a morph's strokes                                     |
 | Spine             | 400ms, folded upright by 45%                                       |
 | Lift and retract  | 260ms and 200ms on (0.4, 0, 1, 1); the icon follows a lift by 40ms |

@@ -40,6 +40,8 @@ in the package: a change here that applies to products too belongs in both.
      starts, and removes the element on `animationend`.
    - Less motion comes from the register and `base.css`. Do not add a
      reduced-motion block that only repeats them; give a loop its still form.
+   - When adapting a pattern, check "Signatures" before carrying over a
+     gesture from an older copy.
    - A signature is defined once, with a comment that begins `signature:`
      and states the six things "Signatures" lists.
 
