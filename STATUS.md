@@ -54,6 +54,13 @@ adoption map; this file only tracks current state, not process.
 
 ## Development
 
+- **Labelled corner actions (unreleased, 2026-12-12).** The
+  [compatibility review](registry/patterns/corner-action/README.md#compatibility-review)
+  establishes Space and Relay as consumers. The labelled pattern joins the
+  live edge as stable copy-owned source. The animated square key remains
+  a candidate. [Adoption](docs/adoption.md#labelled-corner-actions) is
+  separate for each product.
+
 - **Kin's motion skill for products (0.9.2 and 0.9.3, 2026-12-03):** Blake
   approved a product version of Design's `kinra-motion` skill. It ships as
   `skills/kinra-motion`, and a product on this release or later links it into
@@ -221,15 +228,13 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
   `8589b8a5b04f771b5ab0a3b7b4d3fb38d66d2663` (2026-09-30): soft layer roles,
   wells and quiet controls, sentence-case labels, signal edges, and causal
   motion tokens now live in the shared styles. The corner action, corner key,
-  and live edge are candidate registry patterns with Space's evidence; none
-  is promoted before a second consumer (the live edge was, on 2026-11-20,
-  with Relay's). `/refresh/` demonstrates both grounds,
+  and live edge entered as candidates with Space’s evidence. `/refresh/` demonstrates both grounds,
   all key faces without script, and interactive motion. The grammar, source
   boundary, and adoption state live in [`docs/refresh-plan.md`](docs/refresh-plan.md).
 - The second Space polish port uses `0550b0e` (2026-10-01): compact touch
   controls, paragraph rhythm, rounded notice/toast edges, RTL disclosures and
   dialog spacing/focus are shared. Space verifies its exact consumer upgrade;
-  all three registry patterns remain candidates. Release identity,
+  all three registry patterns were candidates at that point. Release identity,
   tagging and other consumer upgrades remain separate.
 - Depth for what floats comes from Kinra Space's decision 0078 (2026-10-03):
   an edge of its own tone (`--kin-float-ring`) and a short shadow, black on

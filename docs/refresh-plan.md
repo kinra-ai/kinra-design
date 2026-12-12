@@ -6,8 +6,8 @@ composer send control drawn for Kinra Space, as the component to model a
 refresh of Kinra's interfaces against, and amended
 [`principles.md`](principles.md) to adopt its grammar the same day.
 The package now carries Space's shared layer, control, label, and motion roles;
-the corner action and corner key are candidate registry source, and the live
-edge has been a stable registry pattern since 2026-11-20.
+the live edge (2026-11-20) and labelled corner action (2026-12-12) are stable
+registry source. The animated square key remains a candidate.
 The reference catalog's `/refresh/` page demonstrates them. The original
 studies live in [`examples/studies/`](../examples/studies/README.md).
 
@@ -173,10 +173,11 @@ Changes this brings to Space:
    action and the edge light as candidate registry patterns, and the package
    classes brought in line with the amended principles (tone instead of
    dividing borders, radii that step down as layers nest).
-4. **Live edge done; the rest pending.** Promote no candidate to a stable
+4. **Live edge and labelled action promoted.** Promote no candidate to a stable
    contract before a second consumer uses it. Kinra Relay became the live
    edge's on 2026-11-05 (its `f7905ffc`), and it was promoted on 2026-11-20.
-   The corner action and corner key wait for theirs.
+   Its framed forms and replies also establish the labelled action.
+   The composer still awaits a second web consumer.
 
 ## Source brought back
 
@@ -216,9 +217,14 @@ at `e5f43233`, checked against `kinra-mac` at `2c7a751`:
 `KinraMac/Conversation/ComposerActionButton.swift` and
 `KinraMac/Design/KinButton.swift`. The Mac's two bends share a radius;
 the web keeps the inner bend independent of the surface. The readiness
-flash and arrow rise are retired, not the kick as a message leaves. These
-are still copy-owned candidates: the native implementation is a visual
-reference, not a second web consumer.
+flash and arrow rise are retired. The kick as a message leaves stays. At
+that review both patterns remained candidates. The native implementation
+provides visual evidence only.
+
+On 2026-12-12 the [compatibility review](../registry/patterns/corner-action/README.md#compatibility-review)
+confirmed the labelled responsibility in Space and Relay. The paired geometry
+is Design's current expression of it. Relay still uses the earlier bend on
+inline frames and deliberately keeps dialogs inset.
 
 ## Decisions
 
@@ -240,7 +246,7 @@ reference, not a second web consumer.
   on a page take the corners too, in the tint; and a phone's dialog rests on
   the screen's foot with its keys reaching the edge. What stands between the
   corners stays an ordinary button. Kinra Space's decision 0079 is the
-  evidence, and the candidate corner action carries it.
+  evidence, and the labelled corner action carries it.
 - **Optional motion modules enter with step 3 (2026-09-30).** The corner key
   carries a framework-free module because its interrupted stroke morphs and
   clipped fill need script. Every face renders from markup and CSS alone;

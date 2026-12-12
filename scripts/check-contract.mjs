@@ -87,7 +87,12 @@ for (const item of items) {
 	);
 	if (item.status === "stable") {
 		check(
-			evidence.length >= 2,
+			new Set(
+				evidence
+					.filter((name) => typeof name === "string")
+					.map((name) => name.trim())
+					.filter(Boolean),
+			).size >= 2,
 			`${item.name}: stable items require evidence from two consumers`,
 		);
 	}

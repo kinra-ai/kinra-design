@@ -1,49 +1,48 @@
-/* Candidate: the labelled corner actions used by Kinra Space's dialogs,
-   decision trays, forms and cards (its decisions 0053 and 0079). A footer's
-   two ends are its corners: the confirmation, or a quiet close where there is
-   nothing to confirm, in the end corner; the way back, quiet, in the start
-   corner. Copy and own; see README.md. */
+/* Stable, copy-owned. The frame sets the outside turn. The inside turn
+   stays soft even when the frame ends square against the screen. */
 .kin-pattern-corner-action {
 	--kin-pattern-action-radius: var(--kin-radius-layer);
 }
 
-.kin-card.kin-pattern-corner-action[data-variant="raised"],
-.kin-dialog.kin-pattern-corner-action {
+:where(
+	.kin-card[data-variant="raised"],
+	.kin-surface--raised,
+	.kin-dialog
+).kin-pattern-corner-action {
 	--kin-pattern-action-radius: var(--kin-radius-panel);
+}
+
+/* The surface's transparent border would leave a hairline beside the keys. */
+.kin-surface.kin-pattern-corner-action {
+	border-width: 0;
 }
 
 .kin-pattern-corner-action__footer {
 	align-items: center;
+	align-self: stretch;
 	display: flex;
-	flex-wrap: wrap;
 	gap: var(--kin-space-2);
+	justify-content: flex-end;
 	min-block-size: var(--kin-control-height-large);
-	padding-block: 0;
-	padding-inline-start: var(--kin-space-5);
-	padding-inline-end: 0;
+	padding: 0;
 }
 
-.kin-pattern-corner-action__footer:has(> [data-corner="start"]) {
-	padding-inline-start: 0;
-}
-
-/* Each key grows from nothing toward its word's width, so two keys always
-   share the bottom edge and the longer word wraps only when both cannot fit. */
+/* Share the available line up to each label's natural width. Even an
+   unbroken word can wrap without pushing the other key off the edge. */
 .kin-pattern-corner-action__key {
 	align-self: stretch;
 	flex: 1 1 0;
-	margin-inline-start: auto;
+	min-inline-size: var(--kin-hit-target);
 	max-inline-size: max-content;
 	min-block-size: var(--kin-control-height-large);
-	padding-inline: var(--kin-space-6);
+	padding-inline: min(var(--kin-space-5), 5%);
+	text-align: center;
 	border-radius: 0;
 	border-start-start-radius: var(--kin-radius-sheet);
 	border-end-end-radius: var(--kin-pattern-action-radius);
 }
 
 .kin-pattern-corner-action__key[data-corner="start"] {
-	order: -1;
-	margin-inline-start: 0;
 	margin-inline-end: auto;
 	border-start-start-radius: 0;
 	border-start-end-radius: var(--kin-radius-sheet);
@@ -51,11 +50,29 @@
 	border-end-start-radius: var(--kin-pattern-action-radius);
 }
 
-/* What stands between the corners stands beside the confirmation. */
-.kin-pattern-corner-action__footer
-	> :not(.kin-pattern-corner-action__key)
-	~ .kin-pattern-corner-action__key {
-	margin-inline-start: 0;
+/* One optional middle item (group several in a wrapping cluster). Limit
+   its share on wide rows. On a narrow pair only the middle moves up. */
+.kin-pattern-corner-action__footer:has(
+	> [data-corner="start"] + :not(.kin-pattern-corner-action__key)
+) {
+	container: kin-action-row / inline-size;
+	flex-wrap: wrap;
+}
+
+.kin-pattern-corner-action__footer > :not(.kin-pattern-corner-action__key) {
+	max-inline-size: 40%;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+@container kin-action-row (inline-size < 36rem) {
+	.kin-pattern-corner-action__footer > :not(.kin-pattern-corner-action__key) {
+		order: -1;
+		flex: 0 0 calc(100% - 2 * var(--kin-space-4));
+		max-inline-size: none;
+		margin-inline: var(--kin-space-4);
+		margin-block-start: var(--kin-space-2);
+	}
 }
 
 .kin-pattern-corner-action__key:focus-visible {
@@ -63,7 +80,11 @@
 	outline-offset: -6px;
 }
 
-/* Only a modal keeps the primary fill. A card keeps its shared tint. */
+.kin-pattern-corner-action__key.kin-button--danger {
+	background: var(--kin-color-error);
+	color: var(--kin-color-text-inverse);
+}
+
 @media (hover: hover) {
 	:is(.kin-dialog, .kin-drawer)
 		.kin-pattern-corner-action__key.kin-button--primary:hover:where(
@@ -71,9 +92,42 @@
 		) {
 		background: var(--kin-color-primary-strong);
 	}
+
+	.kin-pattern-corner-action__key.kin-button--danger:hover:where(
+			:not(:disabled, [aria-disabled="true"])
+		) {
+		background: color-mix(
+			in srgb,
+			var(--kin-color-error) 88%,
+			var(--kin-color-text)
+		);
+	}
 }
 
-.kin-pattern-corner-action__key.kin-button--danger {
-	background: var(--kin-color-error);
-	color: var(--kin-color-text-inverse);
+/* Press changes tone without moving the shared edge or the focus ring. */
+.kin-pattern-corner-action__key:active:where(
+		:not(:disabled, [aria-disabled="true"])
+	) {
+	box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* Keep the progress label legible even while activation is blocked. */
+.kin-pattern-corner-action__key[aria-busy="true"]:is(
+		:disabled,
+		[aria-disabled="true"]
+	) {
+	cursor: progress;
+	opacity: 1;
+}
+
+@media (forced-colors: active) {
+	.kin-pattern-corner-action__key:is(:disabled, [aria-disabled="true"]) {
+		opacity: 1;
+		color: GrayText;
+		border-color: GrayText;
+	}
+
+	.kin-pattern-corner-action__key:focus-visible {
+		outline-color: Highlight;
+	}
 }

@@ -188,18 +188,25 @@ person wrote them. Put the idea in the first sentence of the body instead.
 
 ## Put the one action in the corner
 
-When a surface exists to take or confirm one action (a composer, a question,
-a dialog's confirmation, a search, a card built around one action), that
-action sits flush in the surface's end corner, following
-[the principles](principles.md#the-corner). Its way back, such as Cancel,
-takes the start corner, quiet; a footer with nothing to confirm ends in its
-close, quiet. Asides and alternatives stand between the corners as ordinary
-buttons, beside the confirmation. A surface with several equal actions keeps
-them together in a row instead. Copy the candidate
-[corner action](../registry/patterns/corner-action/README.md) for a labelled
-confirmation, or [corner key](../registry/patterns/corner-key/README.md) for
-an action whose icon changes meaning. They are source to own, pending a
-second consumer; the [refresh plan](refresh-plan.md) records their evidence.
+Ask what finishes the frame. Saving the form does. Resetting a field,
+opening a menu or selecting another view leaves the task in progress.
+Keep those controls ordinary. If several choices have equal weight, give
+them a row with the same treatment throughout.
+
+For a framed task, copy the stable
+[corner action](../registry/patterns/corner-action/README.md). Pad the
+content above a full-width footer. Put a quiet way back first, any secondary
+action next and the confirmation last. Leave the start empty when there is
+no way back. For a close-only surface use one quiet end key. Let both labels
+wrap on the same bottom edge and move the middle above them in a narrow pair.
+Mirror the placement in RTL. The outer bend matches the frame and the
+opposite bend keeps the sheet radius, even against a square edge.
+
+Keep the label in the surface's UI voice. Name a destructive consequence
+explicitly, such as Delete repository. A pending label can say Saving…
+without animating. Save the candidate
+[corner key](../registry/patterns/corner-key/README.md) for a changing
+meaning such as Send becoming Stop.
 
 Keep one primary fill available to the screen's one action. Shared cards,
 notices, surfaces, and disclosures render their primary buttons in the tint;

@@ -7,6 +7,14 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+### Changed
+
+- Promote the labelled corner action to stable registry source after review
+  of Space and Relay. Mirrored keys share the frame's edge, retain the inner
+  bend on square surfaces and keep both ends together under long labels.
+  [Adoption notes](docs/adoption.md#labelled-corner-actions) cover earlier
+  copies. The animated composer key remains a candidate.
+
 ## [0.9.3] - 2026-12-03
 
 Fixes where Kin's motion skill for products looks for the standard.

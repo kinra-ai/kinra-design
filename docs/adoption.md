@@ -15,7 +15,7 @@ This package owns:
   classes;
 - the application shell's frame: its geometry, layers and states, and the
   behaviour contract that moves between them;
-- candidate source patterns with evidence and accessibility guidance; and
+- stable and candidate source patterns with evidence and accessibility guidance; and
 - future compatibility adapters after real reuse earns them.
 
 The consumer owns:
@@ -30,6 +30,34 @@ The consumer owns:
 The dependency exists only during installation and build. Generated products
 contain their own CSS and assets and do not contact GitHub or this repository
 at runtime.
+
+## Labelled corner actions
+
+The [labelled pattern](../registry/patterns/corner-action/README.md) is
+stable in unreleased source after `v0.9.3`. A package upgrade alone leaves
+a local copy unchanged. Compare against an exact test commit or a later
+release containing the change. Keep product classes and handlers.
+
+- **Space** already draws both bends. Compare the footer and key rules with
+  `src/styles/corner-actions.css`. Keep explicit start/end markers, nested
+  toolbars, disabled reasons, phone breakpoints and safe areas. Avoid
+  stacking two footer layouts. Review the composer's candidate engine and
+  matching markup separately.
+- **Relay** can update the inline rules in `src/lib/styles/corner.css`.
+  Keep the local outer radius on FactForm and ThreadPage. Give the end key
+  a sheet-radius upper start, clear that bend on Cancel and round its upper
+  end. Keep the reply hint and alternatives in a wrapping group. Scope this
+  to flush rows so the deliberate dialog inset, control radius and outside
+  focus survive.
+- **Other copies** can keep the default end and `data-corner="start"`.
+  Move body padding off the footer, group multiple auxiliary items together
+  and explicitly set the outside radius on custom frames. Check whether a
+  local narrow rule already moves the middle before copying the query.
+
+Verify long translations, RTL, a square frame, both grounds, touch, forced
+colours, keyboard focus and return, disabled reasons and pending submission
+with and without motion. Run the consumer's own checks before advancing its
+pin. The animated square key remains candidate source.
 
 ## Install an exact release
 
@@ -226,7 +254,7 @@ avoid two movements. No consumer dependency changes in this repository.
 
 The [corner action](../registry/patterns/corner-action/README.md),
 [corner key](../registry/patterns/corner-key/README.md), and
-[live edge](../registry/patterns/live-edge/README.md) are candidate copy-owned
+[live edge](../registry/patterns/live-edge/README.md) entered as candidate copy-owned
 patterns. Their modules and markup are optional source, never an automatic
 runtime dependency. The reference catalog's `/refresh/` page shows the
 states on both grounds, including declarative faces without script.

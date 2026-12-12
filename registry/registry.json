@@ -58,10 +58,12 @@
     {
       "name": "corner-action",
       "kind": "pattern",
-      "status": "candidate",
-      "description": "A labelled confirmation flush in a surface's end corner.",
-      "evidence": ["kinra-space"],
+      "status": "stable",
+      "description": "A flush labelled confirmation or quiet close, with an optional mirrored way back.",
+      "evidence": ["kinra-space", "kinra-relay"],
       "requires": [
+        "@kinra/web/styles/base.css",
+        "@kinra/web/styles/type.css",
         "@kinra/web/styles/canvas.css",
         "@kinra/web/styles/components.css",
         "@kinra/web/styles/data.css",

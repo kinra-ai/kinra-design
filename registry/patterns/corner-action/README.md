@@ -1,54 +1,75 @@
 # Corner action
 
-Status: **candidate**. Evidence: Kinra Space's decision trays and modal
-confirmations at `8589b8a`, in `src/styles/corner-key.css` and its decision
-0053, "A refresh around the corner key"; and both ends of its footers, in
-`src/styles/corner-actions.css` and its decision 0079, "Both ends of a footer
-are corners." The mirrored keys follow Space at `e5f43233` and the native
-`KinCornerKeyLook` in `kinra-mac/KinraMac/Design/KinButton.swift`.
-The product has proved the responsibility; a second consumer is required
-before promotion.
+**Stable registry source since 2026-12-12.** A labelled button finishes a
+framed task at its reading end. Copy the HTML and CSS alongside
+`@kinra/web/styles`, or use the [manifest](../../registry.json) for individual
+imports. Include `base.css` for the reset and reduced motion and `type.css`
+for the example's text. The pattern needs no script.
 
-Copy the HTML and CSS. Import `canvas.css`, `components.css`, `data.css`, and
-`overlays.css` from `@kinra/web/styles/` as needed by the container. No script
-is required by this pattern.
+## Compose the foot
 
-Apply `kin-pattern-corner-action` to a card, surface, or native dialog,
-`__footer` to its actions row, and `__key` to each action that takes a
-corner. A footer's two ends are its corners:
+Apply `kin-pattern-corner-action` to the frame and
+`kin-pattern-corner-action__footer` to its last row. Pad the body separately.
+The footer stretches from edge to edge. Give it the frame's available width
+even when a parent would otherwise size itself to its contents.
 
-- **The end corner** holds what finishes the surface: its confirmation or,
-  where there is nothing to confirm, the action that closes it, as a quiet
-  button. It comes last in document order.
-- **The start corner** holds what declines or turns back (Cancel, Back,
-  Decline), as a quiet button marked `data-corner="start"`. It comes first.
-- **Between them**, asides, alternatives and toolbars of equal actions stay
-  ordinary buttons, and stand beside the confirmation.
+Use direct children in reading and tab order.
 
-Each key shares its corner of the container; `--kin-pattern-action-radius`
-supplies that corner and defaults to the layer radius, or the panel radius
-for a raised card or dialog. Set it to `0px` on a square surface. Diagonally
-opposite, the upper inside corner takes `--kin-radius-sheet` even then:
-upper start on the confirmation, upper end on the way back. A key is never
-ghost, so its ground shows the corner it takes.
-Each grows from nothing toward its word's width, so two keys always share the
-bottom edge. An action remains a normal button with its text as its
-accessible name.
+1. An optional quiet `kin-pattern-corner-action__key` with
+   `data-corner="start"` turns back (Cancel, Back or Decline).
+2. An optional ordinary button or caption sits beside the confirmation.
+   Group several extras in one wrapping cluster. Below 36rem of footer width
+   the middle of a pair moves above both keys. Keep this group short and
+   independent of the order of the decision.
+3. The final `kin-pattern-corner-action__key` is the confirmation. Use
+   `kin-button--primary` for the tint inside a card or surface and the fill
+   inside a modal, or `kin-button--danger` for a destructive commitment.
+   With nothing to confirm, use a single `kin-button--quiet` Close or Done.
 
-Mark corners only where the context has a confirmation or a close. A row of
-equal actions with neither stays an ordinary row. Do not infer a corner from a
-row's last button: the product marks each one. A card's primary action uses
-the shared tint, leaving the page's fill available; a modal keeps its fill
-while the page is inert and deepens to `--kin-color-primary-strong` on hover. Use `kin-button--danger` for a destructive
-confirmation. Focus draws inside the key so clipping at the container's
-corner cannot cut it. Logical corners and spacing follow right-to-left text.
+Keys keep the UI type and control feedback of `.kin-button`. Their whole
+ground answers a press. Labels wrap, the keys share the taller height, and
+keyboard focus draws inside each edge. Use ordinary controls for peers,
+navigation and toolbars. A ghost button has no ground to draw a corner.
 
-The consumer owns the action, validation, pending and disabled states, and
-dialog focus and dismissal. It also owns the narrow step: where a footer is
-too narrow for its actions on one row, let what stands between the corners
-take a row of its own above them, so both keys keep the bottom edge (Space
-does so below 36rem of row in trays, forms and cards, and in dialogs only on
-a phone). A full-screen phone sheet rests on the screen's foot with square
-corners, and each key pads its word clear of the home indicator rather than
-pinning it under it. Adapt that geometry locally. Rename the classes when
-product decisions enter.
+## Match the frame
+
+The outside bend takes `--kin-pattern-action-radius`, initially the layer
+radius, or the panel radius on a raised card, raised surface or dialog.
+For another frame set that property to its actual lower radius. For example,
+give a square editor both `--kin-pattern-action-radius: 0px` and
+`border-radius: var(--kin-pattern-action-radius)`. The opposite inside bend
+keeps `--kin-radius-sheet`. The two remaining corners stay square. Both keys
+mirror automatically with the frame's direction.
+
+The product owns label, validation, submission, dialog focus and dismissal.
+Use a native button with an explicit type. Explain a disabled action nearby.
+While busy, block repeat activation, set `aria-busy="true"`, name the work
+in the label and announce progress in a separate status. With
+`aria-disabled="true"` the product must also suppress activation. Keep safe
+area padding inside the key on a phone that reaches the glass.
+
+## Compatibility review
+
+Compared with Design `3715787` on 2026-12-12, two web products use the same
+labelled action to finish a framed task.
+
+- **Space** at `ba5b0cf4` marks the ends explicitly in `Decision.svelte`,
+  `RenameSession.svelte` and `ModelPicker.svelte`. Its
+  `src/styles/corner-actions.css` (decisions 0053 and 0079) supplies mirrored
+  bends, inset focus, flexible labels and a narrow row for alternatives.
+  Nested toolbars, disabled reasons and phone insets stay local.
+- **Relay** at `9b1df892` owns the renamed 0.7 copy in
+  `src/lib/styles/corner.css`. Under `src/lib/`, `FactForm.svelte` pairs
+  Cancel with Add fact or Keep correction, and `ThreadPage.svelte` ends a
+  reply with Post reply beside ordinary alternatives. Both share the outer
+  edge, flexible sizing and inset focus. Relay predates the inner bend and
+  deliberately restores inset buttons in dialogs. Neither the new curve
+  nor flush dialogs are claimed as Relay adoption.
+- **Mac** at `868fffa` mirrors the diagonal pair in `KinCornerKeyLook` in
+  `KinraMac/Design/KinButton.swift`, using one radius for both turns. This
+  native visual precedent does not count as web adoption of either pattern.
+
+The root, footer and key classes, default end, start marker, radius input
+and mirrored geometry now follow the [compatibility policy](../../../docs/releasing.md#versioning).
+Removing or renaming a part or changing those meanings is breaking. Products
+still own their copies. See [adoption](../../../docs/adoption.md#labelled-corner-actions).

@@ -3,9 +3,8 @@
 Amended 2026-09-28 (Blake): layers, lines, the corner, light, and motion now
 follow the corner key refresh described in [`refresh-plan.md`](refresh-plan.md),
 so that every Kinra surface reads as one integrated system. Version 0.3 carries
-Space's soft layers and controls. The corner action and corner key remain
-candidate registry source; the plan records their consumer evidence and
-promotion boundary. Amended 2026-10-12 (Blake): the application shell is
+Space's soft layers and controls. The plan records the registry patterns
+and their evidence. Amended 2026-10-12 (Blake): the application shell is
 shared as a stable frame after three products built it, with its behaviour
 documented rather than shipped. Amended 2026-11-20 (Blake): each small shape
 means one thing. A line along an edge is kept for work in flight, and the live
@@ -99,20 +98,23 @@ blocks. How the K, the wordmark, and product names are used is settled in
 
 ## The corner
 
-A surface that exists to take or confirm an action carries that action in its
-end corner, where reading finishes: the lower right in a left-to-right
-language. The action sits flush, sharing the surface's edge and outer radius,
-and all of it answers a press: a square key where an icon says enough, a
-wider one where the action needs a word. It appears wherever the context has
-one primary action (a composer's send key, the answer to Kin's question, a
-dialog's confirmation, a search field's keycap, a card built around one
-action). A footer's two ends are both corners: where nothing is left to
-confirm, the end corner holds the close, quiet, and the way back (cancel,
-back, decline) takes the start corner, quiet, as the mirror of what goes
-forward. What stands between them stays an ordinary control. A surface with
-neither a confirmation nor a close, or with several equal actions, has no
-corner action. The corner mark at a toned surface's origin says where state
-lives; the corner action at its end says what happens next.
+When an action completes a surface, it belongs to that surface's corner.
+The corner mark at the origin tells you the state. The key where reading
+finishes tells you what happens next. A framed form can end in Save, a
+decision in Approve, and a read-only inspector in a quiet Close. Cancel,
+Back or Decline takes the opposite end, quiet. Both ends follow the
+reading direction.
+
+The outside bend continues the frame. Diagonally opposite, the inside bend
+takes `--kin-radius-sheet`, even when the frame is square. Leave the other
+two corners square. Let the key meet both edges with no gutter and keep
+the focus ring inside. Press changes tone without shifting the edge.
+
+Use this shape sparingly. It takes a frame and a clear finish. A toolbar,
+a menu, navigation and a group of equivalent actions keep their ordinary
+controls. Even between two keys, an alternative such as Preview stays an
+ordinary button. Reserve the composer's changing glyph for a control whose
+meaning changes in place.
 
 ## Light means something
 
@@ -201,6 +203,11 @@ The live edge met it on 2026-11-20. Kinra Relay copied it for readings in
 flight beside Kinra Space's sessions, and both copies keep the candidate's
 contract, so it is a stable registry pattern: still copied source that each
 product owns, now under the compatibility policy.
+
+The labelled [corner action](../registry/patterns/corner-action/README.md)
+met it on 2026-12-12. Space and Relay both finish a framed task with a flush
+labelled button. Their geometry differs by generation. The animated square
+composer key still has one web consumer.
 
 ## Ownership rises with specificity
 

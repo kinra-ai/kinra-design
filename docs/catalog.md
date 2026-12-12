@@ -690,13 +690,10 @@ navigation, editors, grids, and immersive canvases remain local.
 ## Registry patterns
 
 The exported manifest and pattern source live in [`../registry`](../registry).
-Candidates include narrative intro, editorial feature, operations region,
-corner action, and corner key. The live edge is stable: Kinra Space's sessions
-and Kinra Relay's readings in flight both copy its contract, so it follows the
-compatibility policy while each product still owns its copy. The corner
-action and corner key bring back evidence from Kinra Space and remain
-candidates until a second consumer proves the same responsibility.
-`/refresh/` demonstrates all three, with their states and motion.
+The labelled corner action and live edge are stable source shared by Space
+and Relay. The animated square corner key remains a candidate with Space's
+evidence, alongside the candidate narrative intro, editorial feature,
+operations region and entries patterns. See `/refresh/` for states and motion.
 Read [`registry/README.md`](../registry/README.md) before copying one. Registry
 classes use `kin-pattern-` only in canonical source; a consumer should rename
 them when product-specific behavior or composition enters.
@@ -707,11 +704,32 @@ alone, loading a module must not initialize a browser surface, and the module
 must honor reduced motion without changing product state. These modules are
 copied source, not a shared application runtime.
 
+### Labelled corner actions
+
+Copy [corner-action](../registry/patterns/corner-action/README.md) for
+a [framed decision](composing.md#put-the-one-action-in-the-corner). It is
+opt-in source outside the complete stylesheet. The stable parts are
+`.kin-pattern-corner-action` on the frame, `__footer` on its flush last row,
+and `__key` on each corner button. The end is implicit on a marked key.
+Use `data-corner="start"` for the quiet mirror. An unmarked button stays
+ordinary regardless of position.
+
+The lower outside corner takes `--kin-pattern-action-radius` (layer by
+default, panel on raised cards, raised surfaces and dialogs). Set it to
+`0px` on a square frame. The diagonal inside corner always takes
+`--kin-radius-sheet`. The other two stay square. The row grows from
+`--kin-control-height-large` with its labels. A middle action moves above
+the pair below 36rem of row width. All of this follows direction.
+
+See `/examples/` for a framed form, a quiet inspector close and a modal
+decision, and `/overlays/` for a destructive confirmation beside an inset form.
+[Earlier copies](adoption.md#labelled-corner-actions) stay with their owners.
+
 ## Compatibility
 
 Adding a class, token, recipe, or registry item is additive. Renaming or
-removing a stable class, token, data value, asset, or export is breaking under
-the repository's pre-1.0 release rules. Candidate registry source may change
+removing a stable registry part, class, token, data value, asset, or export
+is breaking under the repository's pre-1.0 release rules. Candidate registry source may change
 before promotion, and its status makes that instability explicit.
 
 Colour roles now resolve through `light-dark()`, and every entry point relies

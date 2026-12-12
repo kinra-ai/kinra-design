@@ -34,10 +34,10 @@ The JSON manifest is small enough for tooling to consume later, while the
 source remains usable by Astro, server-rendered templates, and plain HTML.
 
 The corner action, corner key, and live edge bring back Kinra Space's refresh.
-The corner action and corner key remain candidates with one consumer's
-evidence. The live edge is stable since 2026-11-20, when Kinra Relay's copy
-joined Space's; it is still source each product copies and owns. The
-reference catalog's `/refresh/` page demonstrates all three: their states,
+The [labelled action](patterns/corner-action/README.md) and live edge are
+stable after compatibility reviews of Space and Relay. Each product still
+owns its copy. The animated corner key remains a candidate with Space alone.
+The reference catalog's `/refresh/` page demonstrates all three: their states,
 static rendering, and motion.
 
 The entries pattern carries Kinra Observatory's first-sight entries: a trace

@@ -14,7 +14,7 @@ The system has five layers:
   proven across real operating surfaces;
 - surface recipes for editorial, documentation, learning, operational, and
   application work, with independent scheme and voice axes; and
-- a source registry of candidate patterns that consumers copy and own.
+- a source registry of stable and candidate patterns that consumers copy and own.
 
 Optional additions sit beside them: a Svelte 5 layer, `@kinra/web/svelte`,
 that writes the same markup and carries the behaviour products otherwise
@@ -183,8 +183,8 @@ ladders weighed and other dark systems for scale.
 Open `/refresh/` to review the styling brought back from Kinra Space: soft
 layers on both grounds, quieter controls, the corner key's states and motion,
 labelled corner confirmations, and the live edge. All three are source to
-copy and own: the corner key and corner action remain candidates, and the
-live edge is stable; the shared defaults and migration notes are documented
+copy and own. The labelled action and live edge are stable. The animated
+square key remains a candidate. Find guidance for earlier copies
 in [`docs/adoption.md`](docs/adoption.md).
 
 Read the focused guides for the work at hand:
