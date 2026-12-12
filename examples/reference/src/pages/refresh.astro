@@ -50,8 +50,8 @@ function keyMarkup(face: Face) {
 			<h1 class="kin-title">Space refresh</h1>
 			<p class="catalog-header__summary">
 				The shared styles now carry Space's soft layers and quieter controls.
-				The corner key and labelled actions are candidates to copy and own. The
-				live edge is stable.
+				Space and Relay use two stable patterns, labelled corner actions and the
+				live edge. The animated composer key remains a candidate.
 			</p>
 		</div>
 	</header>
@@ -247,7 +247,7 @@ function keyMarkup(face: Face) {
 
 		<Specimen
 			title="Labelled corner action"
-			contract="Candidate · corner-action.html · corner-action.css"
+			contract="Stable · corner-action.html · corner-action.css"
 			description="A footer's two ends are its corners: the confirmation, or a quiet close, in the end corner, and the way back, quiet, in the start corner. Each key rounds the opposite upper corner too. Focus draws inside each key; a modal keeps its own fill."
 		>
 			<div class="refresh-actions kin-stack">
@@ -261,6 +261,112 @@ function keyMarkup(face: Face) {
 			</div>
 		</Specimen>
 
+		<Specimen
+			title="A decision at the edge"
+			contract='data-corner="start" · --kin-pattern-action-radius'
+			description="Decline mirrors the decision. View changes stays an ordinary button. Narrow the window to give it a line above the keys. The square frame keeps the inside curves."
+		>
+			<section
+				class="kin-surface kin-pattern-corner-action refresh-decision"
+				data-kin-surface="application"
+				aria-labelledby="decision-title"
+			>
+				<div class="kin-card__body kin-stack" data-space="tight">
+					<h3 id="decision-title" class="kin-heading">
+						Apply the revised schedule?
+					</h3>
+					<p class="kin-body" data-size="sm">
+						The weekly digest will move from Monday to Friday for everyone on
+						this team.
+					</p>
+				</div>
+				<footer class="kin-pattern-corner-action__footer">
+					<button
+						class="kin-button kin-button--quiet kin-pattern-corner-action__key"
+						data-corner="start"
+						type="button">Decline</button
+					>
+					<button
+						class="kin-button kin-button--ghost"
+						id="view-changes"
+						type="button">View changes</button
+					>
+					<button
+						class="kin-button kin-button--primary kin-pattern-corner-action__key"
+						type="button">Apply schedule to all workspaces</button
+					>
+				</footer>
+			</section>
+			<p role="status" class="kin-caption" id="decision-status"></p>
+			<dialog
+				id="changes-dialog"
+				data-kin-surface="application"
+				class="kin-dialog kin-pattern-corner-action"
+				data-size="narrow"
+				aria-labelledby="changes-title"
+			>
+				<header class="kin-dialog__header">
+					<h3 class="kin-dialog__title" id="changes-title">Weekly digest</h3>
+				</header>
+				<div class="kin-dialog__body">
+					<dl class="kin-kv">
+						<div><dt>Current</dt><dd>Monday at 09:00</dd></div>
+						<div><dt>Proposed</dt><dd>Friday at 09:00</dd></div>
+					</dl>
+				</div>
+				<form
+					method="dialog"
+					class="kin-dialog__footer kin-pattern-corner-action__footer"
+				>
+					<button
+						class="kin-button kin-button--quiet kin-pattern-corner-action__key"
+						type="submit">Close</button
+					>
+				</form>
+			</dialog>
+		</Specimen>
+		<Specimen
+			title="One action on a card"
+			contract="disabled · aria-busy"
+			description="The card keeps a tint on both grounds. These still examples show why an action is unavailable and what is happening while it runs."
+		>
+			<div class="refresh-schemes">
+				{
+					["light", "dark"].map((scheme) => (
+						<div
+							class="refresh-panel"
+							data-kin-surface="application"
+							data-kin-scheme={scheme}
+						>
+							<article
+								class="kin-card kin-pattern-corner-action"
+								data-variant="raised"
+							>
+								<div class="kin-card__body kin-stack" data-space="tight">
+									<h3 class="kin-heading">Export field notes</h3>
+									<p class="kin-body" data-size="sm" id={`export-${scheme}`}>
+										{scheme === "light"
+											? "Select at least one notebook to export."
+											: "Preparing 12 notebooks for download."}
+									</p>
+								</div>
+								<footer class="kin-card__footer kin-pattern-corner-action__footer">
+									<button
+										type="button"
+										disabled
+										aria-busy={scheme === "dark" ? "true" : undefined}
+										aria-describedby={`export-${scheme}`}
+										class="kin-button kin-button--primary kin-pattern-corner-action__key"
+									>
+										{scheme === "light" ? "Export notes" : "Exporting…"}
+									</button>
+								</footer>
+							</article>
+						</div>
+					))
+				}
+			</div>
+		</Specimen>
 		<Specimen
 			title="Live edge"
 			contract="Stable · live-edge.html · live-edge.css · data-edge"
@@ -343,8 +449,8 @@ function keyMarkup(face: Face) {
 			</ul>
 			<div class="kin-notice" data-tone="reason">
 				<p>
-					The corner action is still candidate source. The dialog's spacing and
-					focus are shared styles.
+					The labelled actions are stable source to copy. The dialog supplies
+					the frame and scrollable body.
 				</p>
 			</div>
 		</div>
@@ -424,6 +530,21 @@ function keyMarkup(face: Face) {
 		});
 		show("rest");
 
+		const changes =
+			document.querySelector<HTMLDialogElement>("#changes-dialog")!;
+		document
+			.querySelector("#view-changes")!
+			.addEventListener("click", () => changes.showModal());
+		for (const key of document.querySelectorAll(
+			".refresh-decision .kin-pattern-corner-action__key",
+		)) {
+			key.addEventListener("click", () => {
+				document.querySelector("#decision-status")!.textContent =
+					key.getAttribute("data-corner") === "start"
+						? "The digest stays on Monday."
+						: "The example digest now arrives on Friday.";
+			});
+		}
 		const result = document.querySelector<HTMLElement>("#action-result")!;
 		document
 			.querySelector(

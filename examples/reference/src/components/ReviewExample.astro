@@ -108,7 +108,7 @@ const checks = [
 		</div>
 	</div>
 	<dialog
-		class="kin-dialog"
+		class="kin-dialog kin-pattern-corner-action"
 		data-size="narrow"
 		id="review-dialog"
 		aria-labelledby="review-dialog-title"
@@ -124,12 +124,18 @@ const checks = [
 				This updates the sample review so you can see the completed state.
 			</p>
 		</div>
-		<form class="kin-dialog__footer" method="dialog">
-			<button class="kin-button kin-button--ghost" type="submit" value="cancel"
-				>Keep reviewing</button
+		<form
+			class="kin-dialog__footer kin-pattern-corner-action__footer"
+			method="dialog"
+		>
+			<button
+				class="kin-button kin-button--quiet kin-pattern-corner-action__key"
+				data-corner="start"
+				type="submit"
+				value="cancel">Keep reviewing</button
 			>
 			<button
-				class="kin-button kin-button--primary"
+				class="kin-button kin-button--primary kin-pattern-corner-action__key"
 				type="submit"
 				value="reviewed">Mark reviewed</button
 			>

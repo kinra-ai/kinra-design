@@ -1,4 +1,5 @@
 ---
+import "@kinra/web/registry/patterns/corner-action/corner-action.css";
 import ReferenceLayout from "../layouts/ReferenceLayout.astro";
 import Specimen from "../components/Specimen.astro";
 import CollectionExample from "../components/CollectionExample.astro";
@@ -34,8 +35,9 @@ import "../styles/examples.css";
 	</header>
 	<div class="catalog-section kin-frame example-catalog">
 		<p class="kin-caption example-catalog__note">
-			Reference-only compositions with illustrative content. These experiments
-			are not registry patterns or new stable components.
+			Reference-only compositions with illustrative content. The form and
+			dialogs use the stable labelled corner action. Each page layout stays
+			local.
 		</p>
 		<div id="collections">
 			<Specimen

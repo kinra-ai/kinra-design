@@ -3,94 +3,101 @@
 ---
 
 <div class="example-preferences">
-	<form class="example-preferences__form kin-stack" id="preferences-form">
-		<div class="kin-stack" data-space="tight">
-			<p class="kin-label">Personal preferences</p>
-			<h3 class="kin-subhead">Reading preferences</h3>
-			<p class="kin-body" data-size="sm">
-				Choose a voice and see it in context.
-			</p>
-		</div>
-		<fieldset class="kin-fieldset">
-			<legend class="kin-fieldset__legend">Reading voice</legend>
-			<div class="example-choices">
-				<label class="example-choice">
-					<input type="radio" name="voice" value="serif" checked />
-					<span
-						><strong>Editorial</strong><span class="kin-caption"
-							>A little room to reflect.</span
-						></span
-					>
-					<span
-						class="example-choice__sample"
-						data-kin-voice="serif"
-						aria-hidden="true">Aa</span
-					>
-				</label>
-				<label class="example-choice">
-					<input type="radio" name="voice" value="sans" />
-					<span
-						><strong>Everyday</strong><span class="kin-caption"
-							>Direct and easy to scan.</span
-						></span
-					>
-					<span
-						class="example-choice__sample"
-						data-kin-voice="sans"
-						aria-hidden="true">Aa</span
-					>
-				</label>
-				<label class="example-choice">
-					<input type="radio" name="voice" value="mono" />
-					<span
-						><strong>Technical</strong><span class="kin-caption"
-							>Deliberate, with a steady rhythm.</span
-						></span
-					>
-					<span
-						class="example-choice__sample"
-						data-kin-voice="mono"
-						aria-hidden="true">Aa</span
-					>
-				</label>
+	<form
+		class="example-preferences__form kin-card kin-pattern-corner-action"
+		id="preferences-form"
+	>
+		<div class="kin-card__body kin-stack">
+			<div class="kin-stack" data-space="tight">
+				<p class="kin-label">Personal preferences</p>
+				<h3 class="kin-subhead">Reading preferences</h3>
+				<p class="kin-body" data-size="sm">
+					Choose a voice and see it in context.
+				</p>
 			</div>
-		</fieldset>
-		<div class="kin-field">
-			<label class="kin-field__label" for="reading-name">Collection name</label>
-			<input
-				class="kin-input"
-				id="reading-name"
-				name="collection"
-				value="Field notes"
-				required
-				maxlength="60"
-				aria-describedby="reading-name-hint"
-			/>
-			<p class="kin-field__hint" id="reading-name-hint">
-				Give your reading collection a name.
+			<fieldset class="kin-fieldset">
+				<legend class="kin-fieldset__legend">Reading voice</legend>
+				<div class="example-choices">
+					<label class="example-choice">
+						<input type="radio" name="voice" value="serif" checked />
+						<span
+							><strong>Editorial</strong><span class="kin-caption"
+								>A little room to reflect.</span
+							></span
+						>
+						<span
+							class="example-choice__sample"
+							data-kin-voice="serif"
+							aria-hidden="true">Aa</span
+						>
+					</label>
+					<label class="example-choice">
+						<input type="radio" name="voice" value="sans" />
+						<span
+							><strong>Everyday</strong><span class="kin-caption"
+								>Direct and easy to scan.</span
+							></span
+						>
+						<span
+							class="example-choice__sample"
+							data-kin-voice="sans"
+							aria-hidden="true">Aa</span
+						>
+					</label>
+					<label class="example-choice">
+						<input type="radio" name="voice" value="mono" />
+						<span
+							><strong>Technical</strong><span class="kin-caption"
+								>Deliberate, with a steady rhythm.</span
+							></span
+						>
+						<span
+							class="example-choice__sample"
+							data-kin-voice="mono"
+							aria-hidden="true">Aa</span
+						>
+					</label>
+				</div>
+			</fieldset>
+			<div class="kin-field">
+				<label class="kin-field__label" for="reading-name"
+					>Collection name</label
+				>
+				<input
+					class="kin-input"
+					id="reading-name"
+					name="collection"
+					value="Field notes"
+					required
+					maxlength="60"
+					aria-describedby="reading-name-hint"
+				/>
+				<p class="kin-field__hint" id="reading-name-hint">
+					Give your reading collection a name.
+				</p>
+			</div>
+			<label class="kin-switch">
+				<input type="checkbox" role="switch" name="details" checked />
+				<span>Show reading details</span>
+			</label>
+			<p
+				class="kin-caption"
+				id="preferences-status"
+				role="status"
+				aria-atomic="true"
+			>
+				Changes apply to this preview.
 			</p>
 		</div>
-		<label class="kin-switch">
-			<input type="checkbox" role="switch" name="details" checked />
-			<span>Show reading details</span>
-		</label>
-		<div class="example-preferences__actions">
+		<div class="kin-card__footer kin-pattern-corner-action__footer">
+			<button class="kin-button kin-button--ghost" type="reset">Reset</button>
 			<button
-				class="kin-button kin-button--primary"
+				class="kin-button kin-button--primary kin-pattern-corner-action__key"
 				type="submit"
 				id="preferences-save"
 				disabled>Save preferences</button
 			>
-			<button class="kin-button kin-button--ghost" type="reset">Reset</button>
 		</div>
-		<p
-			class="kin-caption"
-			id="preferences-status"
-			role="status"
-			aria-atomic="true"
-		>
-			Changes apply to this preview.
-		</p>
 	</form>
 
 	<div class="example-reading" id="reading-preview" data-kin-voice="serif">

@@ -1,4 +1,5 @@
 ---
+import "@kinra/web/registry/patterns/corner-action/corner-action.css";
 import Specimen from "../components/Specimen.astro";
 import ReferenceLayout from "../layouts/ReferenceLayout.astro";
 ---
@@ -23,7 +24,7 @@ import ReferenceLayout from "../layouts/ReferenceLayout.astro";
 		<Specimen
 			title="Dialog"
 			contract=".kin-dialog · __header · __title · __close · __body · __footer · data-size"
-			description="A modal <dialog> opened with showModal(). The footer holds actions, primary last; the close button is a ghost icon button in the header."
+			description="A modal <dialog> opened with showModal(). The destructive confirmation uses the stable corner action. The form shows the default inset footer and a close button in the header."
 		>
 			<div class="kin-cluster" data-space="compact">
 				<button class="kin-button" type="button" data-open="dialog-confirm">
@@ -35,7 +36,7 @@ import ReferenceLayout from "../layouts/ReferenceLayout.astro";
 			</div>
 
 			<dialog
-				class="kin-dialog"
+				class="kin-dialog kin-pattern-corner-action"
 				data-size="narrow"
 				id="dialog-confirm"
 				aria-labelledby="confirm-title"
@@ -51,12 +52,18 @@ import ReferenceLayout from "../layouts/ReferenceLayout.astro";
 						Space. The action cannot be undone.
 					</p>
 				</div>
-				<form class="kin-dialog__footer" method="dialog">
-					<button class="kin-button kin-button--ghost" type="submit"
-						>Cancel</button
+				<form
+					class="kin-dialog__footer kin-pattern-corner-action__footer"
+					method="dialog"
+				>
+					<button
+						class="kin-button kin-button--quiet kin-pattern-corner-action__key"
+						data-corner="start"
+						type="submit">Cancel</button
 					>
-					<button class="kin-button kin-button--danger" type="submit"
-						>Delete repository</button
+					<button
+						class="kin-button kin-button--danger kin-pattern-corner-action__key"
+						type="submit">Delete repository</button
 					>
 				</form>
 			</dialog>

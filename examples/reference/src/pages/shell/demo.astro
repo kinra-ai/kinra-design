@@ -7,6 +7,7 @@
  * is sample data, and its column, page and account card are reference-only.
  */
 import "@kinra/web/styles";
+import "@kinra/web/registry/patterns/corner-action/corner-action.css";
 import markUrl from "@kinra/web/assets/mark.svg?url";
 import "../../styles/shell-demo.css";
 
@@ -460,7 +461,7 @@ const entries = [
 		</div>
 
 		<dialog
-			class="kin-dialog"
+			class="kin-dialog kin-pattern-corner-action"
 			id="new-collection-dialog"
 			data-size="narrow"
 			aria-labelledby="new-collection-title"
@@ -476,14 +477,18 @@ const entries = [
 					<input class="kin-input" autocomplete="off" />
 				</label>
 			</div>
-			<form class="kin-dialog__footer" method="dialog">
+			<form
+				class="kin-dialog__footer kin-pattern-corner-action__footer"
+				method="dialog"
+			>
 				<button
-					class="kin-button kin-button--ghost"
+					class="kin-button kin-button--quiet kin-pattern-corner-action__key"
+					data-corner="start"
 					type="submit"
 					value="cancel">Cancel</button
 				>
 				<button
-					class="kin-button kin-button--primary"
+					class="kin-button kin-button--primary kin-pattern-corner-action__key"
 					type="submit"
 					value="create">Create</button
 				>

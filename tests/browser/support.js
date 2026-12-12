@@ -42,3 +42,12 @@ export async function serve(page, html) {
 		}
 	});
 }
+
+// macOS WebKit defaults to tabbing through fields only. Option-Tab
+// includes buttons and links without changing the user's system settings.
+export function tabControl(page) {
+	return process.platform === "darwin" &&
+		page.context().browser().browserType().name() === "webkit"
+		? "Alt+Tab"
+		: "Tab";
+}

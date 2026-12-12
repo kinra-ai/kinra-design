@@ -132,12 +132,6 @@
 	line-height: 1;
 }
 
-.example-preferences__actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--kin-space-2);
-}
-
 .example-reading {
 	background: var(--kin-color-surface);
 	border: 1px solid transparent;

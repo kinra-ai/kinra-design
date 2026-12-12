@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { serve } from "./support.js";
+import { serve, tabControl } from "./support.js";
 
 // Exercise the catalog's copies, including the face markup it renders at build time.
 const key = "#key-demo .kin-pattern-corner-key";
@@ -42,7 +42,7 @@ test("both traces and the inset focus follow each bend without resizing the key"
 	await page.locator("#key-face").selectOption("working");
 	const check = async (radii, path) => {
 		await expect.poll(() => paths(button)).toEqual([path, path]);
-		await page.locator("#key-draft").press("Tab");
+		await page.locator("#key-draft").press(tabControl(page));
 		await expect(button).toBeFocused();
 		const rings = button.locator(`${part("base")}, ${part("fill")}`);
 		expect(await corners(rings)).toEqual([radii, radii]);
@@ -147,7 +147,7 @@ test("the quiet way back mirrors the confirmation on cards and dialogs", async (
 		expect(await corners(buttons)).toEqual([start, end]);
 		await surface.evaluate((node) => (node.dir = "rtl"));
 		expect(await corners(buttons)).toEqual([end, start]);
-		await buttons.first().press("Tab");
+		await buttons.first().press(tabControl(page));
 		await expect(buttons.last()).toHaveCSS("outline-offset", "-6px");
 	};
 	await pair(card, 8);
@@ -193,7 +193,7 @@ test("forced colours keep the inset ring and stroke ink on each ground", async (
 		muted,
 	);
 	await page.locator("#key-face").selectOption("queue");
-	await page.locator("#key-draft").press("Tab");
+	await page.locator("#key-draft").press(tabControl(page));
 	const base = button.locator(part("base"));
 	const fill = button.locator(part("fill"));
 	await expect(base).toHaveCSS("background-color", canvas);

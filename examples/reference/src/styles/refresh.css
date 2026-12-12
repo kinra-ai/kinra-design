@@ -83,3 +83,9 @@
 		outline-offset: -1px;
 	}
 }
+
+.refresh-decision {
+	--kin-pattern-action-radius: 0px;
+	border-radius: var(--kin-pattern-action-radius);
+	max-inline-size: 42rem;
+}
