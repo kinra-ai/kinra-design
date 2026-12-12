@@ -48,6 +48,11 @@ npm audit
 npm pack --dry-run
 ```
 
+On a macOS agent workstation, `npm run verify:docker` covers the clean
+install, matching browser installation and full `npm run verify` in Linux
+([browser reviews](../README.md#browser-reviews-in-docker)). Run the audit
+and pack checks separately. Leave off test filters for the release gate.
+
 `npm run verify` checks the registry/export contract and the Svelte layer's
 conventions, Design's own CSS against its spacing scale and that check's own
 tests, Svelte, Astro and TypeScript types, formatting, the production

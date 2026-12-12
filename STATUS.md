@@ -7,12 +7,15 @@ adoption map; this file only tracks current state, not process.
 
 ## Release
 
-- Latest immutable tag: `v0.9.3` (2026-12-03, authorized by Blake). Kin's
-  motion skill for products finds the standard in the folder that depends on
-  `@kinra/web`, such as Lab's `frontend/`, not only at the project's root.
+- Latest immutable tag: `v0.10.0` (2026-12-12, authorized by Blake). All five
+  fonts come from Kinra Type 0.3.0. The labelled corner action is stable
+  copy-owned source. The updated animated composer key remains a candidate.
+  Check [line wrapping](docs/adoption.md#kinra-type-030-in-design-0100)
+  and [earlier copies](docs/adoption.md#labelled-corner-actions) on adoption.
   Consumer upgrades from 0.8 follow the
   [adoption guide](docs/adoption.md#moving-to-09-motion-by-what-moves).
-- Prior releases: `v0.9.2` (2026-12-03, `skills/kinra-motion`, Kin's motion
+- Prior releases: `v0.9.3` (2026-12-03, Kin's motion skill locates the
+  standard in nested packages, authorized by Blake), `v0.9.2` (2026-12-03, `skills/kinra-motion`, Kin's motion
   skill for products, and Observatory's eleven-row K; authorized by Blake), `v0.9.1` (2026-11-20, a page or section head's description
   on its own line beneath the title; authorized by Blake), `v0.9.0` (2026-11-20, motion named by what moves, with
   registers, checks, a script reader and the `/motion/` lab, and graphite's
@@ -34,30 +37,29 @@ adoption map; this file only tracks current state, not process.
   registry publication sits behind it, so this repository owns no deploy
   command. Each consumer deploys its own site from the version it pins.
 
-## Verification of 0.9.3
+## Verification of 0.10.0
 
-- `npm ci`, `npm run verify`, `npm audit` and `npm pack --dry-run` pass on
-  Linux in Docker (`node:26-bookworm`, Node 26.14.0, npm 11.17.0), with the
-  checkout copied from a read-only mount. Verification covers the public
-  contract and token list, the spacing and motion checks, 146 unit tests,
-  Svelte and Astro types, formatting, the production reference build and 389
-  Chromium and WebKit cases, one more skipped where WebKit cannot run it. The
-  audit reports zero vulnerabilities. The manifest includes 125 public files,
-  `skills/kinra-motion/SKILL.md` among them.
-- A first run beside another project's browser suite lost two Chromium
-  cases to load; the rerun alone passed all 389.
-- On the Mac (macOS 27.2, Playwright 1.63.0), 13 WebKit cases and one
-  Chromium case fail alike at `v0.9.1` and at 0.9.2's commit, whose code this
-  release shares, so they are this machine's, not the change's.
-- The vendored Kinra Type `v0.2.1` fonts are unchanged since 0.8.0; see
-  [`assets/fonts/VENDORED.md`](assets/fonts/VENDORED.md) for their hashes.
+- The [Docker review command](README.md#browser-reviews-in-docker) runs
+  `npm ci` and matching Playwright browser installation during the image
+  build, then `npm run verify` offline on Linux. The suite covers 146 unit
+  tests and 416 browser cases. Three WebKit cases require forced-colour
+  emulation or overlay transitions unavailable in that engine.
+- The desktop and phone captures show the keyboard ring inside the action
+  on both engines. The long label wraps onto two lines at 390px. The
+  motion lab test keeps each first-sight or hover measurement in view
+  until it reports.
+- The native macOS run had focus and timing failures. The macOS Codex
+  sandbox also denied browser launches. The runner now stops before
+  launching workers in that sandbox.
+- `npm audit` reports zero vulnerabilities. `npm pack --dry-run` lists
+  125 public files, including all five fonts and their licence.
 
 ## Development
 
-- **Kinra Type 0.3.0 (unreleased in Design, 2026-12-12).** All five fonts
+- **Kinra Type 0.3.0 (0.10.0, 2026-12-12).** All five fonts
   come from Type `v0.3.0`. [Font provenance](assets/fonts/VENDORED.md)
   records the source commit and hashes. Existing consumer pins are unchanged.
-- **Labelled corner actions (unreleased, 2026-12-12).** The
+- **Labelled corner actions (0.10.0, 2026-12-12).** The
   [compatibility review](registry/patterns/corner-action/README.md#compatibility-review)
   establishes Space and Relay as consumers. The labelled pattern joins the
   live edge as stable copy-owned source. The animated square key remains
@@ -299,6 +301,12 @@ verify` passed with 100 Chromium and WebKit cases, 60 of them the shell's,
   test pins; adoption follows each owner's deliberate upgrade.
 
 ## Dependency audit
+
+- On 2026-12-12 the development audit reported five moderate findings
+  through Astro's SVGO 4.1.0. An override scoped to that SVGO version
+  selects `css-what` 8.1.0 for it and its selector engine. Both use the
+  ESM parser on Node 26. Review the override when upgrading SVGO. The
+  production dependency audit was clean before and after the change.
 
 - The 0.7.1 release audit on 2026-11-14 found five affected development
   packages. Astro advances from 7.3.5 to 7.4.12; the lockfile refreshes the

@@ -45,12 +45,12 @@ adoption map.
 
 ## Install
 
-The latest immutable release is `v0.9.3`:
+The latest immutable release is `v0.10.0`:
 
 ```json
 {
   "dependencies": {
-    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.9.3"
+    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.10.0"
   }
 }
 ```
@@ -168,6 +168,36 @@ install, install their engines as above (and Playwright's OS dependencies where
 needed). `npm run test:browser` reruns the tests against source styles and the
 last reference build; rebuild first after changing examples. No browser tooling
 is shipped to consumers.
+
+### Browser reviews in Docker
+
+For agent reviews on macOS, run the full suite in Linux with Docker Desktop
+running and access to the Docker daemon. The first build downloads Node 26,
+the npm version in `package.json`, locked dependencies and matching Chromium
+and WebKit binaries. Docker caches those layers. The test container runs
+offline against a copy of the working tree.
+
+```bash
+npm run verify:docker
+```
+
+For a focused review, pass Playwright arguments. This rebuilds the catalog
+and runs just the selected browser tests. For example, to inspect a failure
+with a trace or check both widths in Chromium, run either command below.
+
+```bash
+npm run verify:docker -- corner-action.spec.js --trace retain-on-failure
+npm run verify:docker -- --project=chromium -g "decision keyboard focus"
+```
+
+Each run prints its own directory under `dist/review.*/`. Look under
+`browser/` for failure screenshots, requested traces and the desktop and
+phone `decision.png` captures with keyboard focus and reduced motion.
+Open a trace locally with `npx playwright show-trace path/to/trace.zip`.
+The full suite uses three workers by default. Pass `--workers=1` on a
+focused run to investigate timing under load.
+
+### Catalog review
 
 Open `/motion/` to see every motion term in both registers, the curves they
 run on, signatures, and eleven corrections from Kinra Observatory, Space and

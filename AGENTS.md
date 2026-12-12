@@ -27,7 +27,11 @@ Depot retain historical pins but are no longer current consumers.
    key refresh.
 3. Run `npm run verify` before handing off a change (`npm run check` alone
    for a docs-only change). Verification includes local-only Chromium and
-   WebKit browser checks; no live consumer services are involved.
+   WebKit browser checks. In a sandboxed macOS agent session, use
+   `npm run verify:docker` with Docker access. It runs the same verification
+   offline in Linux and avoids blocked native browser launches. See README
+   for focused reviews, screenshots and traces. A filtered run covers only
+   the selected browser tests.
 
 Tool selection is `mise.toml` plus `mise.lock`: Node 26 and npm 11.17.0.
 `package.json` retains the native compatibility and `devEngines` contract,

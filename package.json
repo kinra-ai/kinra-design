@@ -1,6 +1,6 @@
 {
   "name": "@kinra/web",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Kinra's framework-light design system for web products and public surfaces.",
   "license": "Apache-2.0",
   "type": "module",
@@ -54,6 +54,7 @@
     "check:contract": "node scripts/check-contract.mjs",
     "check": "npm run check:contract && npm run check:spacing && npm run check:motion && npm run test:tools && npm run check:svelte && astro check --root examples/reference && npm run format:check",
     "verify": "npm run check && npm run build:reference && npm run test:browser",
+    "verify:docker": "sh scripts/verify-docker.sh",
     "test:browser": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -100,6 +101,11 @@
     "svelte": "5.57.3",
     "svelte-check": "4.7.8",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-what": "8.1.0"
+    }
   },
   "allowScripts": {
     "esbuild@0.28.1": true,

@@ -7,6 +7,8 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-12
+
 ### Changed
 
 - Adopt Kinra Type `v0.3.0` across all five font files. The update adds
@@ -18,7 +20,10 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
   of Space and Relay. Mirrored keys share the frame's edge, retain the inner
   bend on square surfaces and keep both ends together under long labels.
   [Adoption notes](docs/adoption.md#labelled-corner-actions) cover earlier
-  copies. The animated composer key remains a candidate.
+  copies.
+- Update the candidate composer key with mirrored inner and outer curves,
+  quieter hover and press feedback and a glyph kick only on send. Copy its
+  markup, styles and script together.
 
 ## [0.9.3] - 2026-12-03
 
@@ -651,7 +656,8 @@ Initial consumer contract release: role-named tokens, base/canvas/prose
 styles, canonical brand assets, and the release and adoption contract
 documented in `docs/adoption.md` and `docs/releasing.md`.
 
-[Unreleased]: https://github.com/kinra-ai/kinra-design/compare/v0.9.3...main
+[Unreleased]: https://github.com/kinra-ai/kinra-design/compare/v0.10.0...main
+[0.10.0]: https://github.com/kinra-ai/kinra-design/compare/v0.9.3...v0.10.0
 [0.9.3]: https://github.com/kinra-ai/kinra-design/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/kinra-ai/kinra-design/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/kinra-ai/kinra-design/compare/v0.9.0...v0.9.1

@@ -139,22 +139,15 @@ test("each correction's before breaks its rule and its after keeps it", async ({
 	await press(page, "#K7 [data-lab-load]");
 	await press(page, "#K9 [data-lab-dismiss]");
 	await press(page, "#K10 [data-lab-run]");
-	await press(page, "#K11 [data-lab-point]");
 	// Long enough for the old page to dock itself and the old entry to finish.
 	await page.waitForTimeout(3800);
-	await press(page, "#K6 [data-lab-jump]");
-	// K4 and K8 run frame loops, which stop off screen: each is watched in view.
-	for (const id of ["K4", "K8"]) {
+	// Keep each measurement visible until it reports. K6 waits for first
+	// sight, K4 and K8 stop off screen, and WebKit can defer K11's transform.
+	const inView = { K11: "point", K6: "jump", K4: "run", K8: "run" };
+	for (const [id, action] of Object.entries(inView)) {
 		await page.locator(`#${id}`).scrollIntoViewIfNeeded();
-		await press(page, `#${id} [data-lab-run]`);
-		await expect(
-			page.locator(`#${id} [data-lab-check]`).first(),
-			`${id} before`,
-		).toHaveAttribute("data-kept", "false", { timeout: 10000 });
-		await expect(
-			page.locator(`#${id} [data-lab-check]`).last(),
-			`${id} after`,
-		).toHaveAttribute("data-kept", "true", { timeout: 10000 });
+		await press(page, `#${id} [data-lab-${action}]`);
+		await checkCorrection(id);
 	}
 	const ids = [
 		"K1",
@@ -170,7 +163,11 @@ test("each correction's before breaks its rule and its after keeps it", async ({
 		"K11",
 	];
 	expect(await page.locator("[data-lab-correction]").count()).toBe(ids.length);
-	for (const id of ids.filter((id) => id !== "K4" && id !== "K8")) {
+	for (const id of ids) {
+		if (!(id in inView)) await checkCorrection(id);
+	}
+
+	async function checkCorrection(id) {
 		const [before, after] = [
 			page.locator(`#${id} [data-lab-check]`).first(),
 			page.locator(`#${id} [data-lab-check]`).last(),

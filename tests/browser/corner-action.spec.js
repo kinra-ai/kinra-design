@@ -7,6 +7,20 @@ test.beforeEach(async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
+for (const width of [390, 1440]) {
+	test(`decision keyboard focus at ${width}px`, async ({ page }, info) => {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto("http://design.test/refresh/");
+		const frame = page.locator(".refresh-decision");
+		await frame.locator("#view-changes").press(tabControl(page));
+		const action = frame.locator(key).last();
+		await expect(action).toBeFocused();
+		await expect(action).toBeInViewport({ ratio: 1 });
+		await expect(action).toHaveCSS("outline-style", "solid");
+		await frame.screenshot({ path: info.outputPath("decision.png") });
+	});
+}
+
 test("the footer responds to its own width and keeps both square corners in either direction", async ({
 	page,
 }) => {

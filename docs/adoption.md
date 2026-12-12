@@ -34,9 +34,9 @@ at runtime.
 ## Labelled corner actions
 
 The [labelled pattern](../registry/patterns/corner-action/README.md) is
-stable in unreleased source after `v0.9.3`. A package upgrade alone leaves
-a local copy unchanged. Compare against an exact test commit or a later
-release containing the change. Keep product classes and handlers.
+stable as of `v0.10.0`. A package upgrade alone leaves a local copy
+unchanged. Compare it with the source in the pinned release. Keep product
+classes and handlers.
 
 - **Space** already draws both bends. Compare the footer and key rules with
   `src/styles/corner-actions.css`. Keep explicit start/end markers, nested
@@ -67,7 +67,7 @@ dependency to the consumer's `package.json`:
 ```json
 {
   "dependencies": {
-    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.9.3"
+    "@kinra/web": "git+https://github.com/kinra-ai/kinra-design.git#v0.10.0"
   }
 }
 ```
@@ -479,7 +479,7 @@ Per product:
 Compare notices, toasts and switches on both grounds, right to left, and in
 forced colours before deploying.
 
-## Kinra Type 0.3.0 (unreleased in Design)
+## Kinra Type 0.3.0 in Design 0.10.0
 
 All five font files keep their URLs, family names, weight range and line
 metrics. Check dense controls and narrow columns for changed wrapping from
