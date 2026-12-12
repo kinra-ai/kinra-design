@@ -54,6 +54,9 @@ adoption map; this file only tracks current state, not process.
 
 ## Development
 
+- **Kinra Type 0.3.0 (unreleased in Design, 2026-12-12).** All five fonts
+  come from Type `v0.3.0`. [Font provenance](assets/fonts/VENDORED.md)
+  records the source commit and hashes. Existing consumer pins are unchanged.
 - **Labelled corner actions (unreleased, 2026-12-12).** The
   [compatibility review](registry/patterns/corner-action/README.md#compatibility-review)
   establishes Space and Relay as consumers. The labelled pattern joins the

@@ -479,6 +479,18 @@ Per product:
 Compare notices, toasts and switches on both grounds, right to left, and in
 forced colours before deploying.
 
+## Kinra Type 0.3.0 (unreleased in Design)
+
+All five font files keep their URLs, family names, weight range and line
+metrics. Check dense controls and narrow columns for changed wrapping from
+Sans and Serif kerning or text that previously used fallback fonts. Mono
+still uses a 600-unit cell. If you vendor the fonts, copy all five files and
+`OFL.txt` together and retain the [provenance](../assets/fonts/VENDORED.md).
+
+Use encoded characters such as H₂O, 10⁻⁸ and 5′11″ in plain text. For styled
+runs, `font-feature-settings: "sups"` or `"subs"` raises or lowers digits,
+signs and parentheses. Use `"case"` to align punctuation in all-cap labels.
+
 ## Moving to 0.7.1: font refinements
 
 Design 0.7.1 adopts all five font files from Kinra Type `v0.2.1`, with the

@@ -9,6 +9,11 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ### Changed
 
+- Adopt Kinra Type `v0.3.0` across all five font files. The update adds
+  47 characters per style, opens the heavy ellipsis dots and extends Sans
+  and Serif kerning. Font URLs and family names stay the same. Check line
+  breaks in dense controls and narrow columns.
+
 - Promote the labelled corner action to stable registry source after review
   of Space and Relay. Mirrored keys share the frame's edge, retain the inner
   bend on square surfaces and keep both ends together under long labels.
