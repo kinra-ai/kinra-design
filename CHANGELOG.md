@@ -7,6 +7,13 @@ the pre-1.0 discipline in [`docs/releasing.md`](docs/releasing.md). See
 
 ## [Unreleased]
 
+### Added
+
+- [Motion words on trial](docs/motion-candidates.md), a page for a word one
+  product needs and the standard lacks. Its first is `carry`: one thing, seen
+  in two places, goes from the first to the second. It has no token and is not
+  a term until a second product needs it.
+
 ## [0.10.0] - 2026-12-12
 
 ### Changed

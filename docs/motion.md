@@ -21,6 +21,7 @@ reference catalog plays every term in both registers.
 1. Use only the words on this page. A product never coins a motion word, and
    never reuses one for something else. When no term fits, nothing moves, or
    the timing is a [signature](#signatures), or the gap comes to Design.
+   A word [on trial](motion-candidates.md) is not on this page yet.
 2. Nothing moves without a cause: the reader, new data, work starting or
    ending, or a place the reader chose. At rest only work in flight and a
    product's declared continuous motion move. Nothing blinks.
